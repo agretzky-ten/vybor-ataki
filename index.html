@@ -156,4 +156,397 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
       </g>
 
       <!-- Белый игрок (наш игрок, нижняя половина) -->
-      <g id="myPlayer" transform="translate(259, 860)" style="cursor:grab">
+      <g id="myPlayer" transform="translate(259, 860)" style="cursor:grab">        <ellipse cx="0" cy="2" rx="14" ry="5" fill="rgba(0,0,0,0.35)"/>
+        <rect x="-8" y="-14" width="6" height="14" rx="2" fill="#f1c27d"/>
+        <rect x="2" y="-14" width="6" height="14" rx="2" fill="#f1c27d"/>
+        <rect x="-10" y="-4" width="9" height="5" rx="2" fill="#e53935"/>
+        <rect x="1" y="-4" width="9" height="5" rx="2" fill="#e53935"/>
+        <line x1="-6" y1="-26" x2="-18" y2="-44" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="-21" cy="-49" rx="7" ry="10" transform="rotate(-30 -21 -49)" fill="none" stroke="#263238" stroke-width="2.5"/>
+        <rect x="-13" y="-44" width="26" height="20" rx="5" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+        <rect x="-17" y="-42" width="6" height="13" rx="3" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+        <rect x="11" y="-42" width="6" height="13" rx="3" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+        <circle cx="0" cy="-53" r="9" fill="#f1c27d"/>
+        <path d="M-9,-55 Q0,-64 9,-55 Z" fill="#3e2723"/>
+        <rect x="-9" y="-56" width="18" height="3.5" rx="1.5" fill="#e53935"/>
+        <circle cx="0" cy="-25" r="34" fill="transparent"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+  document.addEventListener('keydown', function(e) {
+    if (((e.ctrlKey || e.metaKey) && ['s','u','c','p','i'].indexOf(e.key.toLowerCase()) !== -1) || e.key === 'F12') {
+      e.preventDefault();
+    }
+  });
+
+  var svg = document.getElementById('court');
+  var myEl = document.getElementById('myPlayer');
+  var oppEl = document.getElementById('oppPlayer');
+  var oppZone = document.getElementById('oppZone');
+  var ballGroup = document.getElementById('ballGroup');
+  var ballVis = document.getElementById('ballVis');
+  var ballHit = document.getElementById('ballHit');
+  var shotPath = document.getElementById('shotPath');
+  var bouncePath = document.getElementById('bouncePath');
+  var bounceEnd = document.getElementById('bounceEnd');
+  var netBadge = document.getElementById('netHeightBadge');
+  var netTick = document.getElementById('netTick');
+  var netBadgeRect = document.getElementById('netBadgeRect');
+  var netBadgeText = document.getElementById('netBadgeText');
+  var phaseBox = document.getElementById('phaseBox');
+  var phaseZones = document.getElementById('phaseZones');
+  var scoreBox = document.getElementById('scoreBox');
+  var scoreHit = document.getElementById('scoreHit');
+  var scoreTot = document.getElementById('scoreTot');
+
+  var state = {
+    my: {x: 259, y: 860},
+    opp: {x: 259, y: 95},
+    ball: {x: 152.6, y: 98},
+    showPhases: false,
+    quizMode: false,
+    resetWaiting: false,
+    revealed: {},
+    hitOrder: [],
+    animId: null
+  };
+
+  var targets = {
+    A: {x: 114.6, y: 60, w: 76, h: 76, cx: 152.6, cy: 98, type: 'rect'},
+    C: {x: 221, y: 60, w: 76, h: 76, cx: 259, cy: 98, type: 'rect'},
+    B: {x: 327.4, y: 60, w: 76, h: 76, cx: 365.4, cy: 98, type: 'rect'},
+    D: {x: 114.6, y: 259.6, w: 76, h: 76, cx: 152.6, cy: 297.6, type: 'rect'},
+    J: {x: 327.4, y: 259.6, w: 76, h: 76, cx: 365.4, cy: 297.6, type: 'rect'},
+    G: {pts: [[114.6,517.5],[224.6,517.5],[114.6,455.5]], cx: 150, cy: 497, type: 'poly'},
+    E: {pts: [[403.4,517.5],[293.4,517.5],[403.4,455.5]], cx: 368, cy: 497, type: 'poly'}
+  };  function circleIntersectsRect(cx, cy, r, rx, ry, rw, rh) {
+    var closestX = Math.max(rx, Math.min(cx, rx + rw));
+    var closestY = Math.max(ry, Math.min(cy, ry + rh));
+    var dx = cx - closestX, dy = cy - closestY;
+    return (dx * dx + dy * dy) <= r * r;
+  }
+
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    var l2 = (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
+    if (l2 === 0) return Math.hypot(px - x1, py - y1);
+    var t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+  }
+
+  function circleIntersectsPoly(cx, cy, r, pts) {
+    for (var i = 0; i < pts.length; i++) {
+      var p1 = pts[i], p2 = pts[(i + 1) % pts.length];
+      if (distToSegment(cx, cy, p1, p1, p2, p2) <= r) return true;
+    }
+    return false;
+  }
+
+  function computeColors() {
+    var my = state.my, opp = state.opp;
+    var cols = {A:'red', C:'red', B:'red', D:'red', J:'red', G:'red', E:'red'};
+
+    var atNet = my.y <= 575;
+    var atBaseline = my.y >= 820;
+    if (atNet) {
+      cols.G = 'green'; cols.E = 'green';
+    } else if (!atBaseline) {
+      cols.D = 'green'; cols.J = 'green'; cols.G = 'green'; cols.E = 'green';
+    } else {
+      cols.A = 'green'; cols.B = 'green';
+      cols.G = 'none'; cols.E = 'none';
+    }
+
+    var oppAtNet = opp.y > 259.6;
+    if (oppAtNet) {
+      cols.A = 'green'; cols.C = 'green'; cols.B = 'green';
+      cols.D = 'red'; cols.J = 'red'; cols.G = 'red'; cols.E = 'red';
+      return cols;
+    }
+
+    var inTopLeft = opp.x <= 155 && opp.y <= 145;
+    var inTopRight = opp.x >= 363 && opp.y <= 145;
+    if (inTopLeft) {
+      cols.A = 'red'; cols.C = 'red'; cols.D = 'red';
+      cols.B = 'green';
+      cols.J = atBaseline ? 'red' : 'green';
+      cols.G = atBaseline ? 'none' : 'red';
+      cols.E = atBaseline ? 'none' : 'red';
+      return cols;
+    }
+    if (inTopRight) {
+      cols.B = 'red'; cols.C = 'red'; cols.J = 'red';
+      cols.A = 'green';
+      cols.D = atBaseline ? 'red' : 'green';
+      cols.G = atBaseline ? 'none' : 'red';
+      cols.E = atBaseline ? 'none' : 'red';
+      return cols;
+    }
+
+    Object.keys(targets).forEach(function(k) {
+      var t = targets[k];
+      var hit = t.type === 'rect'
+        ? circleIntersectsRect(opp.x, opp.y, 95, t.x, t.y, t.w, t.h)
+        : circleIntersectsPoly(opp.x, opp.y, 95, t.pts);
+      if (hit) cols[k] = 'red';
+    });
+
+    return cols;
+  }
+
+  function updatePhase() {
+    if (state.my.y < 676.5) {
+      phaseBox.textContent = 'Фаза: АТАКА';
+      phaseBox.className = 'p-attack';
+    } else if (state.my.y < 835.5) {
+      phaseBox.textContent = 'Фаза: ПОДГОТОВКА';
+      phaseBox.className = 'p-prep';
+    } else {
+      phaseBox.textContent = 'Фаза: ЗАЩИТА';
+      phaseBox.className = 'p-def';
+    }
+  }  function render() {
+    myEl.setAttribute('transform', 'translate(' + state.my.x + ',' + state.my.y + ')');
+    oppEl.setAttribute('transform', 'translate(' + state.opp.x + ',' + state.opp.y + ')');
+    oppZone.setAttribute('cx', state.opp.x);
+    oppZone.setAttribute('cy', state.opp.y);
+    oppZone.style.opacity = state.quizMode ? '0' : '1';
+
+    ballVis.setAttribute('cx', state.ball.x);
+    ballVis.setAttribute('cy', state.ball.y);
+    ballHit.setAttribute('cx', state.ball.x);
+    ballHit.setAttribute('cy', state.ball.y);
+
+    updatePhase();
+
+    var cols = computeColors();
+    var totalGreen = 0;
+    Object.keys(cols).forEach(function(k) { if (cols[k] === 'green') totalGreen++; });
+
+    Object.keys(targets).forEach(function(k) {
+      var el = document.getElementById('t_' + k);
+      var numEl = document.getElementById('n_' + k);
+      var c = cols[k];
+      var showColor = !state.quizMode || state.revealed[k];
+
+      if (!showColor) {
+        el.setAttribute('fill', 'rgba(255,255,255,0.03)');
+        el.setAttribute('stroke', 'rgba(255,255,255,0.82)');
+        el.setAttribute('stroke-width', '2.2');
+        numEl.textContent = '';
+      } else {
+        if (c === 'green') {
+          el.setAttribute('fill', 'rgba(0, 230, 118, 0.52)');
+          el.setAttribute('stroke', '#69f0ae');
+          el.setAttribute('stroke-width', '2.2');
+        } else if (c === 'red') {
+          el.setAttribute('fill', 'rgba(255, 23, 68, 0.48)');
+          el.setAttribute('stroke', '#ff8a80');
+          el.setAttribute('stroke-width', '2.2');
+        } else {
+          el.setAttribute('fill', 'transparent');
+          el.setAttribute('stroke', 'rgba(255,255,255,0.45)');
+          el.setAttribute('stroke-width', '1.6');
+        }
+        var idx = state.hitOrder.indexOf(k);
+        numEl.textContent = (state.quizMode && idx !== -1) ? (idx + 1) : '';
+      }
+    });
+
+    if (state.quizMode) {
+      scoreBox.classList.add('vis');
+      scoreHit.textContent = '+' + state.hitOrder.length;
+      scoreTot.textContent = '/' + totalGreen;
+    } else {
+      scoreBox.classList.remove('vis');
+    }
+
+    if (state.resetWaiting) {
+      shotPath.setAttribute('d', '');
+      bouncePath.setAttribute('d', '');
+      bounceEnd.setAttribute('opacity', '0');
+      netBadge.style.display = 'none';
+      return;
+    }
+
+    bounceEnd.setAttribute('opacity', '1');
+    var sx = state.my.x, sy = state.my.y - 22;
+    var ex = state.ball.x, ey = state.ball.y;
+
+    var oppAtNet = state.opp.y > 259.6;
+    var inBackBand = ex >= 85 && ex <= 433 && ey <= 165;
+    var isLob = oppAtNet && inBackBand;
+
+    var dx = ex - sx, dy = ey - sy;
+    var bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
+    var cx = (sx + ex) / 2 + bend;
+    var cy = (sy + ey) / 2;
+    shotPath.setAttribute('d', 'M ' + sx + ' ' + sy + ' Q ' + cx + ' ' + cy + ' ' + ex + ' ' + ey);
+
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    var bx = ex + ux * 72, by = ey + uy * 72;
+    var bcx = (ex + bx) / 2 + (bend * 0.25);
+    var bcy = (ey + by) / 2;
+    bouncePath.setAttribute('d', 'M ' + ex + ' ' + ey + ' Q ' + bcx + ' ' + bcy + ' ' + bx + ' ' + by);
+    bounceEnd.setAttribute('cx', bx);
+    bounceEnd.setAttribute('cy', by);
+
+    var showNetHeight = state.my.y >= 775.4 && state.my.y <= 995;
+    if (showNetHeight) {
+      netBadge.style.display = 'block';
+      var tNet = 0.5;
+      var netX = (1 - tNet) * (1 - tNet) * sx + 2 * (1 - tNet) * tNet * cx + tNet * tNet * ex;
+      netTick.setAttribute('x1', netX);
+      netTick.setAttribute('x2', netX);
+      var w = isLob ? 114 : 78;
+      netBadgeRect.setAttribute('x', netX - w / 2);
+      netBadgeRect.setAttribute('width', w);
+      netBadgeText.setAttribute('x', netX);
+      netBadgeText.textContent = isLob ? '▲ СВЕЧА >2,5 м' : '▲ 1,0 м';
+    } else {
+      netBadge.style.display = 'none';
+    }
+  }  function resetQuiz() {
+    state.revealed = {};
+    state.hitOrder = [];
+  }
+
+  function registerTargetHit(k) {
+    state.resetWaiting = false;
+    var t = targets[k];
+    state.ball.x = t.cx;
+    state.ball.y = t.cy;
+    if (state.quizMode) {
+      state.revealed[k] = true;
+      var cols = computeColors();
+      if (cols[k] === 'green' && state.hitOrder.indexOf(k) === -1) {
+        state.hitOrder.push(k);
+      }
+    }
+    render();
+  }
+
+  Object.keys(targets).forEach(function(k) {
+    document.getElementById('t_' + k).addEventListener('pointerdown', function(e) {
+      e.stopPropagation();
+      registerTargetHit(k);
+    });
+  });
+
+  document.getElementById('leftAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation();
+    state.showPhases = !state.showPhases;
+    phaseZones.setAttribute('opacity', state.showPhases ? '1' : '0');
+  });
+
+  document.getElementById('rightAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation();
+    state.quizMode = !state.quizMode;
+    resetQuiz();
+    if (state.quizMode) {
+      state.ball.x = 259;
+      state.ball.y = 507;
+      state.resetWaiting = true;
+    } else {
+      state.resetWaiting = false;
+    }
+    render();
+  });
+
+  function getSvgPoint(evt) {
+    var pt = svg.createSVGPoint();
+    pt.x = evt.clientX;
+    pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  var dragTarget = null;
+  function startDrag(type, e) {
+    e.preventDefault();
+    e.stopPropagation();
+    dragTarget = type;
+  }
+  myEl.addEventListener('pointerdown', function(e) { startDrag('my', e); });
+  oppEl.addEventListener('pointerdown', function(e) { startDrag('opp', e); });
+  ballGroup.addEventListener('pointerdown', function(e) { startDrag('ball', e); });
+
+  window.addEventListener('pointermove', function(e) {
+    if (!dragTarget) return;
+    e.preventDefault();
+    var p = getSvgPoint(e);
+    if (dragTarget === 'my') {
+      state.my.x = Math.max(46, Math.min(472, p.x));
+      state.my.y = Math.max(545, Math.min(995, p.y));
+      if (state.quizMode) resetQuiz();
+    } else if (dragTarget === 'opp') {
+      state.opp.x = Math.max(46, Math.min(472, p.x));
+      state.opp.y = Math.max(58, Math.min(496, p.y));
+      if (state.quizMode) resetQuiz();
+    } else if (dragTarget === 'ball') {
+      state.resetWaiting = false;
+      state.ball.x = Math.max(85, Math.min(433, p.x));
+      state.ball.y = Math.max(40, Math.min(508, p.y));
+    }
+    render();
+  }, {passive: false});
+
+  window.addEventListener('pointerup', function() {
+    if (dragTarget === 'ball' && state.quizMode) {
+      Object.keys(targets).forEach(function(k) {
+        var t = targets[k];
+        var inside = t.type === 'rect'
+          ? (state.ball.x >= t.x && state.ball.x <= t.x + t.w && state.ball.y >= t.y && state.ball.y <= t.y + t.h)
+          : (Math.hypot(state.ball.x - t.cx, state.ball.y - t.cy) < 42);
+        if (inside) registerTargetHit(k);
+      });
+    }
+    dragTarget = null;
+  });
+
+  document.getElementById('playBtn').addEventListener('click', function() {
+    if (state.resetWaiting) return;
+    if (state.animId) cancelAnimationFrame(state.animId);
+    var sx = state.my.x, sy = state.my.y - 22;
+    var ex = state.ball.x, ey = state.ball.y;
+    var oppAtNet = state.opp.y > 259.6;
+    var isLob = oppAtNet && ex >= 85 && ex <= 433 && ey <= 165;
+    var dx = ex - sx, dy = ey - sy;
+    var bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
+    var cx = (sx + ex) / 2 + bend, cy = (sy + ey) / 2;
+    var start = performance.now();
+    var dur = isLob ? 950 : 650;
+
+    function step(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var bx = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex;
+      var by = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
+      ballVis.setAttribute('cx', bx);
+      ballVis.setAttribute('cy', by);
+      ballVis.setAttribute('r', 5.5 + Math.sin(t * Math.PI) * 3.5);
+      if (t < 1) {
+        state.animId = requestAnimationFrame(step);
+      } else {
+        ballVis.setAttribute('r', 5.5);
+      }
+    }
+    state.animId = requestAnimationFrame(step);
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
+
+
+
+
