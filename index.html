@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Выбор атаки — Алгоритмы тенниса (@tensbor2025)</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{width:100%;height:100%;background:#161b26;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none}
+#app{display:flex;flex-direction:column;width:100%;height:100%;max-width:680px;margin:0 auto}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 12px;background:#10141d;border-bottom:1px solid #252d3d;height:48px;flex-shrink:0}
+#phaseBox{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.4px;padding:4px 8px;border-radius:6px;background:#1e2636;width:142px;text-align:center;white-space:nowrap}
+.p-attack{color:#ff5252;border:1px solid rgba(255,82,82,.4)}
+.p-prep{color:#ffd740;border:1px solid rgba(255,215,64,.4)}
+.p-def{color:#69f0ae;border:1px solid rgba(105,240,174,.4)}
+#playBtn{justify-self:center;width:36px;height:32px;border:none;border-radius:8px;background:#2196f3;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(33,150,243,.4)}
+#playBtn:active{transform:scale(.95)}
+#scoreBox{justify-self:end;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;background:#1e2636;padding:4px 10px;border-radius:6px;border:1px solid #2e384d;opacity:0;transition:opacity .2s}
+#scoreBox.vis{opacity:1}
+#scoreHit{color:#00e676}
+#courtWrap{flex:1;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
+.target-shape{cursor:pointer;transition:fill .18s,stroke .18s,opacity .18s}
+.target-num{font-size:20px;font-weight:900;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#guard{display:none;position:fixed;inset:0;background:#161b26;z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#guard h2{font-size:20px;margin-bottom:10px;color:#fff}
+#guard p{font-size:14px;color:#9aa5b8;margin-bottom:20px;max-width:320px;line-height:1.4}
+#guard a{background:#2196f3;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div id="guard">
+  <h2>Тренажёр «Выбор атаки»</h2>
+  <p>Доступен только внутри официального Telegram-канала «Алгоритмы тенниса».</p>
+  <a href="https://t.me" target="_blank">Перейти в @tensbor2025</a>
+</div>
+
+<div id="app">
+  <header>
+    <div id="phaseBox" class="p-prep">Фаза: ПОДГОТОВКА</div>
+    <button id="playBtn" title="Запуск удара">▶</button>
+    <div id="scoreBox"><span id="scoreHit">+0</span><span id="scoreTot">/0</span></div>
+  </header>
+  <div id="courtWrap">
+    <svg id="court" viewBox="0 0 518 1035" preserveAspectRatio="xMidYMid meet">
+      <rect x="0" y="0" width="518" height="1035" fill="#161b26"/>
+      <!-- Покрытие корта -->
+      <rect x="34" y="40" width="450" height="955" fill="#18499e"/>
+      <rect x="85" y="40" width="348" height="955" fill="#1d56b8"/>
+
+      <!-- Скрытые зоны фаз (левый парный коридор) -->
+      <g id="phaseZones" opacity="0" pointer-events="none">
+        <rect x="85" y="517.5" width="348" height="159" fill="#ff1744" fill-opacity="0.34"/>
+        <text x="259" y="602" fill="#fff" fill-opacity="0.75" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2">АТАКА</text>
+        <rect x="85" y="676.5" width="348" height="159" fill="#ff1744" fill-opacity="0.21"/>
+        <text x="259" y="761" fill="#fff" fill-opacity="0.7" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2">ПОДГОТОВКА</text>
+        <rect x="85" y="835.5" width="348" height="159.5" fill="#ff1744" fill-opacity="0.11"/>
+        <text x="259" y="920" fill="#fff" fill-opacity="0.65" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2">ЗАЩИТА</text>
+      </g>
+
+      <!-- Разметка корта -->
+      <g stroke="#ffffff" stroke-width="3.2" fill="none">
+        <rect x="34" y="40" width="450" height="955"/>
+        <line x1="85" y1="40" x2="85" y2="995"/>
+        <line x1="433" y1="40" x2="433" y2="995"/>
+        <line x1="85" y1="259.6" x2="433" y2="259.6"/>
+        <line x1="85" y1="775.4" x2="433" y2="775.4"/>
+        <line x1="259" y1="259.6" x2="259" y2="775.4"/>
+        <line x1="259" y1="40" x2="259" y2="52"/>
+        <line x1="259" y1="983" x2="259" y2="995"/>
+      </g>
+
+      <!-- Водяной знак канала -->
+      <text x="259" y="492" fill="#ffffff" fill-opacity="0.14" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5" pointer-events="none">АЛГОРИТМЫ ТЕННИСА • @tensbor2025</text>
+
+      <!-- Интерактивные зоны парных коридоров -->
+      <rect id="leftAlleyBtn" x="34" y="517.5" width="51" height="477.5" fill="transparent" style="cursor:pointer"/>
+      <rect id="rightAlleyBtn" x="433" y="517.5" width="51" height="477.5" fill="transparent" style="cursor:pointer"/>
+
+      <!-- Мишени (отступ 0.7м = 29.6px от боковых линий, 0.5м = 20px от задней) -->
+      <g id="targetsLayer">
+        <!-- Задняя линия: A (лево), C (центр), B (право) -->
+        <rect id="t_A" class="target-shape" x="114.6" y="60" width="76" height="76" rx="4"/>
+        <text id="n_A" class="target-num" x="152.6" y="98"></text>
+
+        <rect id="t_C" class="target-shape" x="221" y="60" width="76" height="76" rx="4"/>
+        <text id="n_C" class="target-num" x="259" y="98"></text>
+
+        <rect id="t_B" class="target-shape" x="327.4" y="60" width="76" height="76" rx="4"/>
+        <text id="n_B" class="target-num" x="365.4" y="98"></text>
+
+        <!-- Хавкорт у линии подачи со стороны сетки: D (лево), J (право) -->
+        <rect id="t_D" class="target-shape" x="114.6" y="259.6" width="76" height="76" rx="4"/>
+        <text id="n_D" class="target-num" x="152.6" y="297.6"></text>
+
+        <rect id="t_J" class="target-shape" x="327.4" y="259.6" width="76" height="76" rx="4"/>
+        <text id="n_J" class="target-num" x="365.4" y="297.6"></text>
+
+        <!-- Треугольники у сетки: G (лево), E (право), вплотную к сетке (y=517.5), отступ 0.7м от боковых -->
+        <polygon id="t_G" class="target-shape" points="114.6,517.5 224.6,517.5 114.6,455.5"/>
+        <text id="n_G" class="target-num" x="148" y="497"></text>
+
+        <polygon id="t_E" class="target-shape" points="403.4,517.5 293.4,517.5 403.4,455.5"/>
+        <text id="n_E" class="target-num" x="370" y="497"></text>
+      </g>
+
+      <!-- Сетка -->
+      <line x1="22" y1="517.5" x2="496" y2="517.5" stroke="#ffffff" stroke-width="4" stroke-dasharray="10,6"/>
+
+      <!-- Круг активности красного игрока (d = 6 шагов => r = 95px) -->
+      <circle id="oppZone" cx="259" cy="95" r="95" fill="none" stroke="#ff5252" stroke-width="2.4" stroke-dasharray="7,5" stroke-opacity="0.9" pointer-events="none"/>
+
+      <!-- Траектория удара и отскок -->
+      <g id="trajGroup">
+        <path id="shotPath" d="" fill="none" stroke="#ffea00" stroke-width="3.6" stroke-dasharray="8,5" stroke-linecap="round"/>
+        <path id="bouncePath" d="" fill="none" stroke="#ffea00" stroke-width="3" stroke-dasharray="5,5" stroke-linecap="round"/>
+        <circle id="bounceEnd" cx="0" cy="0" r="3.5" fill="#ffffff"/>
+      </g>
+
+      <!-- Плашка высоты над сеткой -->
+      <g id="netHeightBadge" pointer-events="none">
+        <line id="netTick" x1="259" y1="507" x2="259" y2="528" stroke="#00e676" stroke-width="3.5"/>
+        <rect id="netBadgeRect" x="219" y="476" width="80" height="24" rx="5" fill="#ffea00" stroke="#10141d" stroke-width="1.5"/>
+        <text id="netBadgeText" x="259" y="492" fill="#000000" font-size="13" font-weight="900" text-anchor="middle">▲ 1,0 м</text>
+      </g>
+
+      <!-- Мяч (точка отскока) -->
+      <g id="ballGroup" style="cursor:grab">
+        <circle id="ballVis" cx="152.6" cy="98" r="5.5" fill="#ffff00" stroke="#ff6d00" stroke-width="2.2"/>
+        <circle id="ballHit" cx="152.6" cy="98" r="28" fill="transparent"/>
+      </g>
+
+      <!-- Красный игрок (соперник, ограничен сеткой y <= 495) -->
+      <g id="oppPlayer" transform="translate(259, 95)" style="cursor:grab">
+        <ellipse cx="0" cy="2" rx="14" ry="5" fill="rgba(0,0,0,0.35)"/>
+        <!-- Ноги и кроссовки -->
+        <rect x="-8" y="-14" width="6" height="14" rx="2" fill="#f1c27d"/>
+        <rect x="2" y="-14" width="6" height="14" rx="2" fill="#f1c27d"/>
+        <rect x="-10" y="-4" width="9" height="5" rx="2" fill="#ffffff"/>
+        <rect x="1" y="-4" width="9" height="5" rx="2" fill="#ffffff"/>
+        <!-- Шорты белые -->
+        <rect x="-11" y="-26" width="22" height="14" rx="3" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+        <!-- Ракетка за спиной -->
+        <line x1="6" y1="-26" x2="18" y2="-44" stroke="#37474f" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="21" cy="-49" rx="7" ry="10" transform="rotate(30 21 -49)" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
+        <!-- Футболка красная -->
+        <rect x="-13" y="-44" width="26" height="20" rx="5" fill="#e53935"/>
+        <rect x="-17" y="-42" width="6" height="13" rx="3" fill="#e53935"/>
+        <rect x="11" y="-42" width="6" height="13" rx="3" fill="#e53935"/>
+        <!-- Голова и белая повязка -->
+        <circle cx="0" cy="-53" r="9" fill="#f1c27d"/>
+        <path d="M-9,-55 Q0,-64 9,-55 Z" fill="#4e342e"/>
+        <rect x="-9" y="-56" width="18" height="3.5" rx="1.5" fill="#ffffff"/>
+        <circle cx="0" cy="-25" r="34" fill="transparent"/>
+      </g>
+
+      <!-- Белый игрок (наш игрок, нижняя половина) -->
+      <g id="myPlayer" transform="translate(259, 860)" style="cursor:grab">
