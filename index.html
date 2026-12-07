@@ -6,23 +6,31 @@
 <title>Выбор атаки — EXAPETTII™ (@tensbor2025)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{width:100%;height:100%;background:#161b26;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none}
+html,body{width:100%;height:100%;background:#263042;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none}
 #app{display:flex;flex-direction:column;width:100%;height:100%;max-width:680px;margin:0 auto;position:relative;padding-bottom:8px}
 #courtWrap{flex:1;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden;min-height:0}
 svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
-#bottomPanel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 10px;background:#10141d;border:1px solid #252d3d;border-radius:12px;height:46px;flex-shrink:0;width:min(92%,410px);margin:2px auto 0}
-#phaseBox{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.2px;padding:4px 7px;border-radius:6px;background:#1e2636;min-width:128px;max-width:195px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-attack{color:#ffea00;border:1px solid rgba(255,234,0,.5)}
-.p-prep{color:#ffd740;border:1px solid rgba(255,215,64,.4)}
-.p-def{color:#69f0ae;border:1px solid rgba(105,240,174,.4)}
-.k-attack{color:#00e676;border:1px solid rgba(0,230,118,.5)}
-.k-trap{color:#ff9100;border:1px solid rgba(255,145,0,.5)}
-.k-save{color:#80d8ff;border:1px solid rgba(128,216,255,.5)}
-#playBtn{justify-self:center;width:36px;height:32px;border:none;border-radius:8px;background:#2196f3;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(33,150,243,.4)}
+#bottomPanel{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;background:#1b2230;border:1px solid #364259;border-radius:12px;height:46px;flex-shrink:0;width:fit-content;max-width:96%;margin:2px auto 0;position:relative;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#phaseBox{font-size:11px;font-weight:800;letter-spacing:.2px;padding:4px 9px;border-radius:6px;background:#252f42;min-width:124px;max-width:172px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+.p-attack{color:#ffea00;border:1px solid rgba(255,234,0,.55)}
+.p-prep{color:#ffd740;border:1px solid rgba(255,215,64,.45)}
+.p-def{color:#69f0ae;border:1px solid rgba(105,240,174,.45)}
+.k-attack{color:#00e676;border:1px solid rgba(0,230,118,.55)}
+.k-trap{color:#ff9100;border:1px solid rgba(255,145,0,.55)}
+.k-save{color:#80d8ff;border:1px solid rgba(128,216,255,.55)}
+.ctrl-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sec-btn{width:34px;height:32px;border-radius:8px;border:1px solid #3a4760;background:#242e40;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;opacity:.42}
+.sec-btn:active{transform:scale(.94)}
+.sec-btn.active{opacity:1}
+#toggleGreenBtn.active{border-color:rgba(0,230,118,.8);background:rgba(0,230,118,.18);box-shadow:0 0 8px rgba(0,230,118,.25)}
+#toggleRedBtn.active{border-color:rgba(255,23,68,.8);background:rgba(255,23,68,.2);box-shadow:0 0 8px rgba(255,23,68,.25)}
+.dot-green{width:12px;height:12px;border-radius:50%;background:#00e676;box-shadow:0 0 4px #00e676;pointer-events:none}
+.dot-red{width:12px;height:12px;border-radius:50%;background:#ff1744;box-shadow:0 0 4px #ff1744;pointer-events:none}
+#playBtn{width:36px;height:32px;border:none;border-radius:8px;background:#2196f3;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(33,150,243,.4);flex-shrink:0}
 #playBtn:active{transform:scale(.95)}
-#examIndicator{justify-self:end;font-size:11px;font-weight:900;letter-spacing:.3px;background:rgba(255,234,0,.16);color:#ffea00;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,234,0,.6);opacity:0;transition:opacity .2s;white-space:nowrap}
-#examIndicator.vis{opacity:1}
-#toast{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(16,20,29,.92);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #2e384d;pointer-events:none;opacity:0;transition:opacity .25s;z-index:50;white-space:nowrap}
+#examIndicator{font-size:10px;font-weight:900;letter-spacing:.3px;background:rgba(255,234,0,.18);color:#ffea00;padding:4px 7px;border-radius:6px;border:1px solid rgba(255,234,0,.65);display:none;white-space:nowrap;flex-shrink:0}
+#examIndicator.vis{display:block}
+#toast{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(23,30,43,.94);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #3a4760;pointer-events:none;opacity:0;transition:opacity .25s;z-index:50;white-space:nowrap}
 #toast.show{opacity:1}
 .target-shape{cursor:pointer;transition:fill .18s,stroke .18s,opacity .18s}
 .target-num{font-size:24px;font-weight:900;fill:#ffffff;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:opacity .18s}
@@ -51,17 +59,15 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
         </pattern>
       </defs>
 
-      <rect x="0" y="0" width="518" height="1035" fill="#161b26"/>
+      <rect x="0" y="0" width="518" height="1035" fill="#263042"/>
       <rect x="34" y="40" width="450" height="955" fill="#18499e"/>
       <rect x="85" y="40" width="348" height="955" fill="#1d56b8"/>
 
-      <!-- Коридор запаса (Зона 3) -->
       <g id="marginCorridorGroup" opacity="0" pointer-events="none">
         <path fill-rule="evenodd" fill="url(#hazardPattern)" stroke="#181c24" stroke-width="1.5"
               d="M 85,40 H 433 V 517.5 H 403.4 V 60 H 114.6 V 517.5 H 85 Z"/>
       </g>
 
-      <!-- Взрослые зоны (Зона 2) -->
       <g id="adultZones" opacity="0" pointer-events="none">
         <rect x="85" y="517.5" width="348" height="159" fill="#ffea00" fill-opacity="0.46"/>
         <text x="259" y="602" fill="#fff" fill-opacity="0.95" font-size="20" font-weight="900" text-anchor="middle" letter-spacing="2">АТАКА</text>
@@ -71,7 +77,6 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
         <text x="259" y="920" fill="#fff" fill-opacity="0.95" font-size="20" font-weight="900" text-anchor="middle" letter-spacing="2">ЗАЩИТА</text>
       </g>
 
-      <!-- Детские зоны "Светофор" (Зона 1) -->
       <g id="kidsZones" opacity="0" pointer-events="none">
         <rect x="85" y="517.5" width="348" height="206.3" fill="#00e676" fill-opacity="0.34"/>
         <text x="259" y="626" fill="#fff" fill-opacity="0.96" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="1.5">⚡ ЗОНА АТАКИ</text>
@@ -94,7 +99,20 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
 
       <text x="259" y="546" fill="#ffffff" fill-opacity="0.42" font-size="16" font-weight="900" text-anchor="middle" letter-spacing="2.5" pointer-events="none">EXAPETTII™ • @tensbor2025</text>
 
-      <!-- 4 скрытые кнопки в парных коридорах -->
+      <g id="angleSectorsGroup" pointer-events="none">
+        <g id="greenSectorGroup">
+          <polygon id="greenSectorFill" points="" fill="rgba(0, 230, 118, 0.16)"/>
+          <line id="greenRayLeft" x1="0" y1="0" x2="0" y2="0" stroke="#00e676" stroke-width="1.5" stroke-opacity="0.92"/>
+          <line id="greenRayRight" x1="0" y1="0" x2="0" y2="0" stroke="#00e676" stroke-width="1.5" stroke-opacity="0.92"/>
+          <line id="greenBisector" x1="0" y1="0" x2="0" y2="0" stroke="#ffea00" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.9"/>
+        </g>
+        <g id="redSectorGroup">
+          <polygon id="redSectorFill" points="" fill="rgba(255, 23, 68, 0.22)"/>
+          <line id="redRayLeft" x1="0" y1="0" x2="0" y2="0" stroke="#ff1744" stroke-width="1.5" stroke-opacity="0.9"/>
+          <line id="redRayRight" x1="0" y1="0" x2="0" y2="0" stroke="#ff1744" stroke-width="1.5" stroke-opacity="0.9"/>
+        </g>
+      </g>
+
       <rect id="topLeftAlleyBtn" x="34" y="40" width="51" height="477.5" fill="transparent" style="cursor:pointer"/>
       <rect id="topRightAlleyBtn" x="433" y="40" width="51" height="477.5" fill="transparent" style="cursor:pointer"/>
       <rect id="leftAlleyBtn" x="34" y="517.5" width="51" height="477.5" fill="transparent" style="cursor:pointer"/>
@@ -117,7 +135,6 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
         <text id="n_E" class="target-num" x="370" y="497">2</text>
       </g>
 
-      <!-- Зона спасения (кросс) + динамичная дуга 2,5 м от белого игрока -->
       <g id="rescueZoneGroup" opacity="0" pointer-events="none">
         <rect id="rescueRect" x="173.8" y="60" width="229.6" height="115.2" rx="6" fill="rgba(0, 230, 118, 0.72)" stroke="#b9f6ca" stroke-width="2.6"/>
         <path id="rescueArcPath" class="rescue-arc-anim" d="" fill="none" stroke="#ffea00" stroke-width="4.5" stroke-dasharray="9,5" stroke-linecap="round" marker-end="url(#rescueArrowHead)"/>
@@ -129,18 +146,13 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
 
       <line x1="22" y1="517.5" x2="496" y2="517.5" stroke="#ffffff" stroke-width="4" stroke-dasharray="10,6"/>
 
-      <!-- Кружок на сетке в левом коридоре для включения режима «Пустой корт» -->
       <g id="cleanCourtBtn" style="cursor:pointer">
         <circle id="cleanCourtDot" cx="59.5" cy="517.5" r="7" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="2"/>
         <circle cx="59.5" cy="517.5" r="24" fill="transparent"/>
       </g>
 
       <circle id="oppZone" cx="259" cy="95" r="95" fill="none" stroke="#ff5252" stroke-width="2.4" stroke-dasharray="7,5" stroke-opacity="0.9" pointer-events="none"/>
-
-      <!-- Слой касания на половине соперника для режима Экзамен -->
       <rect id="examCourtTapArea" x="34" y="40" width="450" height="477.5" fill="transparent" style="cursor:pointer;display:none"/>
-
-      <!-- Динамичная стрелка удара ученика в режиме Экзамен -->
       <path id="examShotArc" class="rescue-arc-anim" d="" fill="none" stroke="#ffea00" stroke-width="4.2" stroke-dasharray="9,5" stroke-linecap="round" marker-end="url(#examArrowHead)" pointer-events="none" opacity="0"/>
 
       <g id="trajGroup">
@@ -155,7 +167,6 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
         <text id="netBadgeText" x="259" y="489" fill="#000000" font-size="18" font-weight="900" text-anchor="middle">▲ 1,0 м</text>
       </g>
 
-      <!-- Баннер визуального подтверждения включения режима Экзамен -->
       <g id="examBanner" opacity="0" pointer-events="none">
         <rect x="119" y="489" width="280" height="48" rx="12" fill="#10141d" fill-opacity="0.94" stroke="#ffea00" stroke-width="2.5"/>
         <text x="259" y="519" fill="#ffea00" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="1.2">🎓 РЕЖИМ ЭКЗАМЕН</text>
@@ -203,74 +214,47 @@ svg{width:100%;height:100%;max-height:100%;display:block;touch-action:none}
 
   <div id="bottomPanel">
     <div id="phaseBox" class="p-prep">Фаза: НЕЙТРАЛЬНАЯ</div>
-    <button id="playBtn" title="Запуск удара">▶</button>
+    <div class="ctrl-group">
+      <button type="button" id="toggleGreenBtn" class="sec-btn active" title="Зелёный сектор"><span class="dot-green"></span></button>
+      <button type="button" id="playBtn" title="Запуск удара">▶</button>
+      <button type="button" id="toggleRedBtn" class="sec-btn active" title="Красный сектор"><span class="dot-red"></span></button>
+    </div>
     <div id="examIndicator">🎓 ЭКЗАМЕН</div>
   </div>
 </div>
 
 <script>
 window.addEventListener('DOMContentLoaded', function() {
-  var svg = document.getElementById('court');
-  var myEl = document.getElementById('myPlayer');
-  var oppEl = document.getElementById('oppPlayer');
-  var oppZone = document.getElementById('oppZone');
-  var targetsLayer = document.getElementById('targetsLayer');
-  var trajGroup = document.getElementById('trajGroup');
-  var ballGroup = document.getElementById('ballGroup');
-  var ballVis = document.getElementById('ballVis');
-  var ballWrongCross = document.getElementById('ballWrongCross');
-  var ballHit = document.getElementById('ballHit');
-  var shotPath = document.getElementById('shotPath');
-  var bouncePath = document.getElementById('bouncePath');
-  var bounceEnd = document.getElementById('bounceEnd');
-  var netBadge = document.getElementById('netHeightBadge');
-  var netTick = document.getElementById('netTick');
-  var netBadgeRect = document.getElementById('netBadgeRect');
-  var netBadgeText = document.getElementById('netBadgeText');
-  var phaseBox = document.getElementById('phaseBox');
-  var adultZones = document.getElementById('adultZones');
-  var kidsZones = document.getElementById('kidsZones');
-  var marginCorridorGroup = document.getElementById('marginCorridorGroup');
-  var examIndicator = document.getElementById('examIndicator');
-  var examBanner = document.getElementById('examBanner');
-  var examCourtTapArea = document.getElementById('examCourtTapArea');
-  var examShotArc = document.getElementById('examShotArc');
-  var cleanCourtDot = document.getElementById('cleanCourtDot');
-  var toast = document.getElementById('toast');
-
-  var rescueGroup = document.getElementById('rescueZoneGroup');
-  var rescueRect = document.getElementById('rescueRect');
-  var rescueArcPath = document.getElementById('rescueArcPath');
-  var rescueBadgeRect = document.getElementById('rescueBadgeRect');
-  var rescueBadgeText = document.getElementById('rescueBadgeText');
+  var $ = function(id) { return document.getElementById(id); };
+  var svg = $('court'), myEl = $('myPlayer'), oppEl = $('oppPlayer'), oppZone = $('oppZone');
+  var targetsLayer = $('targetsLayer'), trajGroup = $('trajGroup'), ballGroup = $('ballGroup');
+  var ballVis = $('ballVis'), ballWrongCross = $('ballWrongCross'), ballHit = $('ballHit');
+  var shotPath = $('shotPath'), bouncePath = $('bouncePath'), bounceEnd = $('bounceEnd');
+  var netBadge = $('netHeightBadge'), netTick = $('netTick'), netBadgeRect = $('netBadgeRect'), netBadgeText = $('netBadgeText');
+  var phaseBox = $('phaseBox'), adultZones = $('adultZones'), kidsZones = $('kidsZones'), marginCorridorGroup = $('marginCorridorGroup');
+  var examIndicator = $('examIndicator'), examBanner = $('examBanner'), examCourtTapArea = $('examCourtTapArea'), examShotArc = $('examShotArc');
+  var cleanCourtDot = $('cleanCourtDot'), toast = $('toast');
+  var rescueGroup = $('rescueZoneGroup'), rescueRect = $('rescueRect'), rescueArcPath = $('rescueArcPath'), rescueBadgeRect = $('rescueBadgeRect'), rescueBadgeText = $('rescueBadgeText');
+  var angleSectorsGroup = $('angleSectorsGroup'), greenSectorGroup = $('greenSectorGroup'), greenSectorFill = $('greenSectorFill'), greenRayLeft = $('greenRayLeft'), greenRayRight = $('greenRayRight'), greenBisector = $('greenBisector');
+  var redSectorGroup = $('redSectorGroup'), redSectorFill = $('redSectorFill'), redRayLeft = $('redRayLeft'), redRayRight = $('redRayRight');
+  var toggleGreenBtn = $('toggleGreenBtn'), toggleRedBtn = $('toggleRedBtn');
 
   var state = {
-    my: {x: 259, y: 860},
-    opp: {x: 259, y: 95},
-    ball: {x: 152.6, y: 98},
-    currentTarget: 'A',
-    showAdult: false,
-    kidsMode: false,
-    showMargin: false,
-    quizMode: false,
-    cleanCourt: false,
-    resetWaiting: false,
-    wrongShot: false,
-    revealed: {},
-    hitOrder: [],
-    animId: null
+    my: {x: 259, y: 860}, opp: {x: 259, y: 95}, ball: {x: 152.6, y: 98},
+    currentTarget: 'A', showAdult: false, kidsMode: false, showMargin: false,
+    quizMode: false, cleanCourt: false, showGreenSector: true, showRedSector: true,
+    resetWaiting: false, wrongShot: false, revealed: {}, hitOrder: [], animId: null
   };
 
   var targets = {
-    A: {x: 114.6, y: 60, w: 76, h: 76, cx: 152.6, cy: 98, type: 'rect', num: '5', order: 5},
-    C: {x: 221, y: 60, w: 76, h: 76, cx: 259, cy: 98, type: 'rect', num: '6', order: 6},
-    B: {x: 327.4, y: 60, w: 76, h: 76, cx: 365.4, cy: 98, type: 'rect', num: '7', order: 7},
-    D: {x: 114.6, y: 259.6, w: 76, h: 76, cx: 152.6, cy: 297.6, type: 'rect', num: '3', order: 3},
-    J: {x: 327.4, y: 259.6, w: 76, h: 76, cx: 365.4, cy: 297.6, type: 'rect', num: '4', order: 4},
-    G: {pts: [[114.6,517.5],[224.6,517.5],[114.6,455.5]], cx: 150, cy: 497, type: 'poly', num: '1', order: 1},
-    E: {pts: [[403.4,517.5],[293.4,517.5],[403.4,455.5]], cx: 368, cy: 497, type: 'poly', num: '2', order: 2}
+    A: {x: 114.6, y: 60, w: 76, h: 76, cx: 152.6, cy: 98, type: 'rect', num: '5'},
+    C: {x: 221, y: 60, w: 76, h: 76, cx: 259, cy: 98, type: 'rect', num: '6'},
+    B: {x: 327.4, y: 60, w: 76, h: 76, cx: 365.4, cy: 98, type: 'rect', num: '7'},
+    D: {x: 114.6, y: 259.6, w: 76, h: 76, cx: 152.6, cy: 297.6, type: 'rect', num: '3'},
+    J: {x: 327.4, y: 259.6, w: 76, h: 76, cx: 365.4, cy: 297.6, type: 'rect', num: '4'},
+    G: {pts: [[114.6,517.5],[224.6,517.5],[114.6,455.5]], cx: 150, cy: 497, type: 'poly', num: '1'},
+    E: {pts: [[403.4,517.5],[293.4,517.5],[403.4,455.5]], cx: 368, cy: 497, type: 'poly', num: '2'}
   };
-
   var orderedKeys = ['G', 'E', 'D', 'J', 'A', 'C', 'B'];
 
   function showToast(msg) {
@@ -287,17 +271,15 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   function circleIntersectsRect(cx, cy, r, rx, ry, rw, rh) {
-    var closestX = Math.max(rx, Math.min(cx, rx + rw));
-    var closestY = Math.max(ry, Math.min(cy, ry + rh));
-    var dx = cx - closestX, dy = cy - closestY;
+    var dx = cx - Math.max(rx, Math.min(cx, rx + rw));
+    var dy = cy - Math.max(ry, Math.min(cy, ry + rh));
     return (dx * dx + dy * dy) <= r * r;
   }
 
   function distToSegment(px, py, x1, y1, x2, y2) {
     var l2 = (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
     if (l2 === 0) return Math.hypot(px - x1, py - y1);
-    var t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
-    t = Math.max(0, Math.min(1, t));
+    var t = Math.max(0, Math.min(1, ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2));
     return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
   }
 
@@ -309,527 +291,337 @@ window.addEventListener('DOMContentLoaded', function() {
     return false;
   }
 
+  function extendRayToBox(vx, vy, dx, dy, minX, maxX, minY, maxY) {
+    var tMin = Infinity;
+    if (dx < -1e-6) { var t1 = (minX - vx) / dx; if (t1 > 0 && t1 < tMin) tMin = t1; }
+    else if (dx > 1e-6) { var t2 = (maxX - vx) / dx; if (t2 > 0 && t2 < tMin) tMin = t2; }
+    if (dy < -1e-6) { var t3 = (minY - vy) / dy; if (t3 > 0 && t3 < tMin) tMin = t3; }
+    else if (dy > 1e-6) { var t4 = (maxY - vy) / dy; if (t4 > 0 && t4 < tMin) tMin = t4; }
+    return isFinite(tMin) ? {x: vx + dx * tMin, y: vy + dy * tMin} : {x: vx, y: vy};
+  }
+
+  function buildSectorPolygon(vx, vy, pL, pR) {
+    var pts = [[vx, vy], [pL.x, pL.y]];
+    if (pL.x <= 0.5 && pR.y <= 0.5) pts.push([0, 0]);
+    else if (pL.y <= 0.5 && pR.x >= 517.5) pts.push([518, 0]);
+    else if (pL.x <= 0.5 && pR.x >= 517.5) pts.push([0, 0], [518, 0]);
+    pts.push([pR.x, pR.y]);
+    return pts.map(function(pt) { return pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ');
+  }
+
+  function updateAngleSectors() {
+    if (state.quizMode) { angleSectorsGroup.style.display = 'none'; return; }
+    angleSectorsGroup.style.display = 'block';
+    var vx = state.my.x, vy = state.my.y - 22;
+
+    if (state.showGreenSector) {
+      greenSectorGroup.style.display = 'block';
+      var depthT = Math.max(0, Math.min(1, (860 - state.my.y) / (860 - 545)));
+      var depthDrop = 460 * Math.pow(depthT, 1.32);
+      var latR = Math.max(0, Math.min(1, (vx - 259) / 174));
+      var latL = Math.max(0, Math.min(1, (259 - vx) / 174));
+
+      var leftAimY = Math.min(505, 40 + depthDrop * (1 - 0.72 * latL * (1 - depthT)) + 290 * Math.pow(latR, 1.28) * (1 - 0.52 * depthT));
+      var rightAimY = Math.min(505, 40 + depthDrop * (1 - 0.72 * latR * (1 - depthT)) + 290 * Math.pow(latL, 1.28) * (1 - 0.52 * depthT));
+
+      var dlx = 85 - vx, dly = leftAimY - vy, lenL = Math.hypot(dlx, dly) || 1;
+      dlx /= lenL; dly /= lenL;
+      var drx = 433 - vx, dry = rightAimY - vy, lenR = Math.hypot(drx, dry) || 1;
+      drx /= lenR; dry /= lenR;
+
+      var pL = extendRayToBox(vx, vy, dlx, dly, 0, 518, 0, 1035);
+      var pR = extendRayToBox(vx, vy, drx, dry, 0, 518, 0, 1035);
+      greenRayLeft.setAttribute('x1', vx); greenRayLeft.setAttribute('y1', vy); greenRayLeft.setAttribute('x2', pL.x); greenRayLeft.setAttribute('y2', pL.y);
+      greenRayRight.setAttribute('x1', vx); greenRayRight.setAttribute('y1', vy); greenRayRight.setAttribute('x2', pR.x); greenRayRight.setAttribute('y2', pR.y);
+
+      var dbx = dlx + drx, dby = dly + dry, lenB = Math.hypot(dbx, dby) || 1;
+      var pB = extendRayToBox(vx, vy, dbx / lenB, dby / lenB, 0, 518, 0, 1035);
+      greenBisector.setAttribute('x1', vx); greenBisector.setAttribute('y1', vy); greenBisector.setAttribute('x2', pB.x); greenBisector.setAttribute('y2', pB.y);
+      greenSectorFill.setAttribute('points', buildSectorPolygon(vx, vy, pL, pR));
+    } else {
+      greenSectorGroup.style.display = 'none';
+    }
+
+    if (state.showRedSector) {
+      var vox = state.opp.x - vx, voy = state.opp.y - vy, d = Math.hypot(vox, voy);
+      if (d > 95.5) {
+        redSectorGroup.style.display = 'block';
+        var base = Math.atan2(voy, vox), alpha = Math.asin(95 / d);
+        var pRL = extendRayToBox(vx, vy, Math.cos(base - alpha), Math.sin(base - alpha), 0, 518, 0, 1035);
+        var pRR = extendRayToBox(vx, vy, Math.cos(base + alpha), Math.sin(base + alpha), 0, 518, 0, 1035);
+        redRayLeft.setAttribute('x1', vx); redRayLeft.setAttribute('y1', vy); redRayLeft.setAttribute('x2', pRL.x); redRayLeft.setAttribute('y2', pRL.y);
+        redRayRight.setAttribute('x1', vx); redRayRight.setAttribute('y1', vy); redRayRight.setAttribute('x2', pRR.x); redRayRight.setAttribute('y2', pRR.y);
+        redSectorFill.setAttribute('points', buildSectorPolygon(vx, vy, pRL, pRR));
+      } else {
+        redSectorGroup.style.display = 'none';
+      }
+    } else {
+      redSectorGroup.style.display = 'none';
+    }
+  }
+
   function computeColors() {
     var my = state.my, opp = state.opp;
     var cols = {A:'red', C:'red', B:'red', D:'red', J:'red', G:'red', E:'red'};
+    var atNet = my.y <= 575, atBaseline = my.y >= 820;
+    if (atNet) { cols.G = 'green'; cols.E = 'green'; }
+    else if (!atBaseline) { cols.D = 'green'; cols.J = 'green'; cols.G = 'green'; cols.E = 'green'; }
+    else { cols.A = 'green'; cols.B = 'green'; cols.G = 'none'; cols.E = 'none'; }
 
-    var atNet = my.y <= 575;
-    var atBaseline = my.y >= 820;
-    if (atNet) {
-      cols.G = 'green'; cols.E = 'green';
-    } else if (!atBaseline) {
-      cols.D = 'green'; cols.J = 'green'; cols.G = 'green'; cols.E = 'green';
-    } else {
-      cols.A = 'green'; cols.B = 'green';
-      cols.G = 'none'; cols.E = 'none';
+    if (opp.y > 259.6) {
+      return {A:'green', C:'green', B:'green', D:'red', J:'red', G:'red', E:'red'};
     }
-
-    var oppAtNet = opp.y > 259.6;
-    if (oppAtNet) {
-      cols.A = 'green'; cols.C = 'green'; cols.B = 'green';
-      cols.D = 'red'; cols.J = 'red'; cols.G = 'red'; cols.E = 'red';
-      return cols;
+    if (opp.x >= 305 && opp.y >= 175 && opp.y <= 259.6) {
+      return {A:'green', C:'green', B:'red', D:'green', J:'red', G: atBaseline ? 'none' : 'red', E: atBaseline ? 'none' : 'red'};
     }
-
-    var oppRightServiceLine = opp.x >= 305 && opp.y >= 175 && opp.y <= 259.6;
-    var oppLeftServiceLine = opp.x <= 213 && opp.y >= 175 && opp.y <= 259.6;
-    if (oppRightServiceLine) {
-      cols.A = 'green'; cols.C = 'green'; cols.B = 'red';
-      cols.D = 'green'; cols.J = 'red';
-      cols.G = atBaseline ? 'none' : 'red';
-      cols.E = atBaseline ? 'none' : 'red';
-      return cols;
+    if (opp.x <= 213 && opp.y >= 175 && opp.y <= 259.6) {
+      return {B:'green', C:'green', A:'red', J:'green', D:'red', G: atBaseline ? 'none' : 'red', E: atBaseline ? 'none' : 'red'};
     }
-    if (oppLeftServiceLine) {
-      cols.B = 'green'; cols.C = 'green'; cols.A = 'red';
-      cols.J = 'green'; cols.D = 'red';
-      cols.G = atBaseline ? 'none' : 'red';
-      cols.E = atBaseline ? 'none' : 'red';
-      return cols;
+    if (opp.x <= 155 && opp.y <= 145) {
+      return {A:'red', C:'red', D:'red', B:'green', J: atBaseline ? 'red' : 'green', G: atBaseline ? 'none' : 'red', E: atBaseline ? 'none' : 'red'};
     }
-
-    var inTopLeft = opp.x <= 155 && opp.y <= 145;
-    var inTopRight = opp.x >= 363 && opp.y <= 145;
-    if (inTopLeft) {
-      cols.A = 'red'; cols.C = 'red'; cols.D = 'red';
-      cols.B = 'green';
-      cols.J = atBaseline ? 'red' : 'green';
-      cols.G = atBaseline ? 'none' : 'red';
-      cols.E = atBaseline ? 'none' : 'red';
-      return cols;
-    }
-    if (inTopRight) {
-      cols.B = 'red'; cols.C = 'red'; cols.J = 'red';
-      cols.A = 'green';
-      cols.D = atBaseline ? 'red' : 'green';
-      cols.G = atBaseline ? 'none' : 'red';
-      cols.E = atBaseline ? 'none' : 'red';
-      return cols;
+    if (opp.x >= 363 && opp.y <= 145) {
+      return {B:'red', C:'red', J:'red', A:'green', D: atBaseline ? 'red' : 'green', G: atBaseline ? 'none' : 'red', E: atBaseline ? 'none' : 'red'};
     }
 
     Object.keys(targets).forEach(function(k) {
       var t = targets[k];
-      var hit = t.type === 'rect'
-        ? circleIntersectsRect(opp.x, opp.y, 95, t.x, t.y, t.w, t.h)
-        : circleIntersectsPoly(opp.x, opp.y, 95, t.pts);
+      var hit = t.type === 'rect' ? circleIntersectsRect(opp.x, opp.y, 95, t.x, t.y, t.w, t.h) : circleIntersectsPoly(opp.x, opp.y, 95, t.pts);
       if (hit) cols[k] = 'red';
     });
-
     return cols;
   }
 
   function updatePhase() {
     if (state.kidsMode) {
-      if (state.my.y < 723.8) {
-        phaseBox.textContent = '⚡ АТАКА: Забиваем в угол!';
-        phaseBox.className = 'k-attack';
-      } else if (state.my.y < 875) {
-        phaseBox.textContent = '⚠️ ЛОВУШКА: Не стой!';
-        phaseBox.className = 'k-trap';
-      } else {
-        phaseBox.textContent = '🛡️ ЗАЩИТА';
-        phaseBox.className = 'k-save';
-      }
+      if (state.my.y < 723.8) { phaseBox.textContent = '⚡ АТАКА: Забиваем в угол!'; phaseBox.className = 'k-attack'; }
+      else if (state.my.y < 875) { phaseBox.textContent = '⚠️ ЛОВУШКА: Не стой!'; phaseBox.className = 'k-trap'; }
+      else { phaseBox.textContent = '🛡️ ЗАЩИТА'; phaseBox.className = 'k-save'; }
       return;
     }
-
-    if (state.my.y < 676.5) {
-      phaseBox.textContent = 'Фаза: АТАКА';
-      phaseBox.className = 'p-attack';
-    } else if (state.my.y < 835.5) {
-      phaseBox.textContent = 'Фаза: НЕЙТРАЛЬНАЯ';
-      phaseBox.className = 'p-prep';
-    } else {
-      phaseBox.textContent = 'Фаза: ЗАЩИТА';
-      phaseBox.className = 'p-def';
-    }
+    if (state.my.y < 676.5) { phaseBox.textContent = 'Фаза: АТАКА'; phaseBox.className = 'p-attack'; }
+    else if (state.my.y < 835.5) { phaseBox.textContent = 'Фаза: НЕЙТРАЛЬНАЯ'; phaseBox.className = 'p-prep'; }
+    else { phaseBox.textContent = 'Фаза: ЗАЩИТА'; phaseBox.className = 'p-def'; }
   }
 
   function getRescueState() {
-    var inLeftAlley = state.my.x <= 85 && state.my.y > 775.4;
-    var inRightAlley = state.my.x >= 433 && state.my.y > 775.4;
-    var inAlley = inLeftAlley || inRightAlley;
-    var inBaseOrDef = state.my.y >= 835.5;
-    var oppInZone6 = circleIntersectsRect(state.opp.x, state.opp.y, 45, 221, 60, 76, 76);
-    var active = inAlley || (inBaseOrDef && oppInZone6);
-    var toRight = inLeftAlley || (!inRightAlley && state.my.x <= 259);
-    var rx = toRight ? 173.8 : 114.6;
-    return {
-      active: active,
-      inAlley: inAlley,
-      rx: rx,
-      rw: 229.6,
-      ry: 60,
-      rh: 115.2,
-      cx: rx + 114.8,
-      cy: 117.6
-    };
-  }
-
-  function isPointInRescueZone(px, py, rs) {
-    if (!rs.active) return false;
-    return px >= rs.rx && px <= rs.rx + rs.rw && py >= rs.ry && py <= rs.ry + rs.rh;
+    var inL = state.my.x <= 85 && state.my.y > 775.4, inR = state.my.x >= 433 && state.my.y > 775.4;
+    var active = inL || inR || (state.my.y >= 835.5 && circleIntersectsRect(state.opp.x, state.opp.y, 45, 221, 60, 76, 76));
+    var rx = (inL || (!inR && state.my.x <= 259)) ? 173.8 : 114.6;
+    return {active: active, rx: rx, rw: 229.6, ry: 60, rh: 115.2, cx: rx + 114.8, cy: 117.6};
   }
 
   function findTargetAtPoint(px, py) {
     var keys = Object.keys(targets);
     for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      var t = targets[k];
-      if (t.type === 'rect') {
-        if (px >= t.x && px <= t.x + t.w && py >= t.y && py <= t.y + t.h) return k;
-      } else {
-        if (Math.hypot(px - t.cx, py - t.cy) <= 44) return k;
-      }
+      var k = keys[i], t = targets[k];
+      if (t.type === 'rect' ? (px >= t.x && px <= t.x + t.w && py >= t.y && py <= t.y + t.h) : (Math.hypot(px - t.cx, py - t.cy) <= 44)) return k;
     }
     return null;
-  }
-
-  function syncArrowToGreen(cols) {
-    if (state.quizMode || state.resetWaiting || state.cleanCourt) return;
-    var greenKeys = orderedKeys.filter(function(k) { return cols[k] === 'green'; });
-    if (greenKeys.length > 0 && greenKeys.indexOf(state.currentTarget) === -1) {
-      state.currentTarget = greenKeys[0];
-      state.ball.x = targets[state.currentTarget].cx;
-      state.ball.y = targets[state.currentTarget].cy;
-    }
   }
 
   function render() {
     myEl.setAttribute('transform', 'translate(' + state.my.x + ',' + state.my.y + ')');
     oppEl.setAttribute('transform', 'translate(' + state.opp.x + ',' + state.opp.y + ')');
-    oppZone.setAttribute('cx', state.opp.x);
-    oppZone.setAttribute('cy', state.opp.y);
+    oppZone.setAttribute('cx', state.opp.x); oppZone.setAttribute('cy', state.opp.y);
+    toggleGreenBtn.classList.toggle('active', state.showGreenSector);
+    toggleRedBtn.classList.toggle('active', state.showRedSector);
 
     updatePhase();
+    updateAngleSectors();
 
     if (state.cleanCourt) {
-      cleanCourtDot.setAttribute('fill', '#ffea00');
-      cleanCourtDot.setAttribute('stroke', '#10141d');
-      targetsLayer.style.display = 'none';
-      trajGroup.style.display = 'none';
-      ballGroup.setAttribute('opacity', '0');
-      ballGroup.style.pointerEvents = 'none';
-      netBadge.style.display = 'none';
-      rescueGroup.setAttribute('opacity', '0');
-      oppZone.style.opacity = '0';
-      examIndicator.classList.remove('vis');
-      examCourtTapArea.style.display = 'none';
-      examShotArc.setAttribute('opacity', '0');
+      cleanCourtDot.setAttribute('fill', '#ffea00'); cleanCourtDot.setAttribute('stroke', '#10141d');
+      targetsLayer.style.display = 'none'; trajGroup.style.display = 'none';
+      ballGroup.setAttribute('opacity', '0'); ballGroup.style.pointerEvents = 'none';
+      netBadge.style.display = 'none'; rescueGroup.setAttribute('opacity', '0');
+      oppZone.style.opacity = '1'; examIndicator.classList.remove('vis');
+      examCourtTapArea.style.display = 'none'; examShotArc.setAttribute('opacity', '0');
       return;
-    } else {
-      cleanCourtDot.setAttribute('fill', 'rgba(255,255,255,0.28)');
-      cleanCourtDot.setAttribute('stroke', '#ffffff');
-      targetsLayer.style.display = 'block';
-      trajGroup.style.display = 'block';
-      ballGroup.style.pointerEvents = 'auto';
     }
-
+    cleanCourtDot.setAttribute('fill', 'rgba(255,255,255,0.28)'); cleanCourtDot.setAttribute('stroke', '#ffffff');
+    targetsLayer.style.display = 'block'; trajGroup.style.display = 'block'; ballGroup.style.pointerEvents = 'auto';
     oppZone.style.opacity = state.quizMode ? '0' : '1';
 
     var cols = computeColors();
-    syncArrowToGreen(cols);
+    if (!state.quizMode && !state.resetWaiting) {
+      var greenKeys = orderedKeys.filter(function(k) { return cols[k] === 'green'; });
+      if (greenKeys.length > 0 && greenKeys.indexOf(state.currentTarget) === -1) {
+        state.currentTarget = greenKeys[0];
+        state.ball.x = targets[state.currentTarget].cx; state.ball.y = targets[state.currentTarget].cy;
+      }
+    }
 
-    var inDefenseZone = state.my.y >= 835.5;
-    var deepKeys = ['A', 'C', 'B'];
-
+    var inDef = state.my.y >= 835.5, deep = ['A', 'C', 'B'];
     Object.keys(targets).forEach(function(k) {
-      var el = document.getElementById('t_' + k);
-      var numEl = document.getElementById('n_' + k);
-      var c = cols[k];
-      var showColor = !state.quizMode || state.revealed[k];
-
+      var el = $('t_' + k), numEl = $('n_' + k), c = cols[k];
+      var show = !state.quizMode || state.revealed[k];
       numEl.textContent = targets[k].num;
       el.removeAttribute('stroke-dasharray');
-
-      if (!showColor) {
-        el.setAttribute('fill', 'rgba(255,255,255,0.03)');
-        el.setAttribute('stroke', 'rgba(255,255,255,0.82)');
-        el.setAttribute('stroke-width', '2.2');
-        numEl.setAttribute('fill-opacity', '0');
+      if (!show) {
+        el.setAttribute('fill', 'rgba(255,255,255,0.03)'); el.setAttribute('stroke', 'rgba(255,255,255,0.82)');
+        el.setAttribute('stroke-width', '2.2'); numEl.setAttribute('fill-opacity', '0');
       } else {
-        if (c === 'green') {
-          el.setAttribute('fill', 'rgba(0, 230, 118, 0.72)');
-          el.setAttribute('stroke', '#b9f6ca');
-          el.setAttribute('stroke-width', '2.6');
-          numEl.setAttribute('fill-opacity', state.quizMode ? '0.98' : '0.45');
-        } else if (c === 'red') {
-          el.setAttribute('fill', 'rgba(255, 23, 68, 0.68)');
-          el.setAttribute('stroke', '#ff8a80');
-          el.setAttribute('stroke-width', '2.6');
-          numEl.setAttribute('fill-opacity', state.quizMode ? '0.98' : '0.45');
-        } else {
-          el.setAttribute('fill', 'transparent');
-          el.setAttribute('stroke', 'rgba(255,255,255,0.45)');
-          el.setAttribute('stroke-width', '1.6');
-          numEl.setAttribute('fill-opacity', state.quizMode ? '0.85' : '0.32');
-        }
-
-        if (inDefenseZone && deepKeys.indexOf(k) !== -1) {
-          el.setAttribute('stroke', '#00e676');
-          el.setAttribute('stroke-width', '3.6');
-          el.setAttribute('stroke-dasharray', '7,4');
-        }
+        if (c === 'green') { el.setAttribute('fill', 'rgba(0,230,118,0.72)'); el.setAttribute('stroke', '#b9f6ca'); el.setAttribute('stroke-width', '2.6'); numEl.setAttribute('fill-opacity', state.quizMode ? '0.98' : '0.45'); }
+        else if (c === 'red') { el.setAttribute('fill', 'rgba(255,23,68,0.68)'); el.setAttribute('stroke', '#ff8a80'); el.setAttribute('stroke-width', '2.6'); numEl.setAttribute('fill-opacity', state.quizMode ? '0.98' : '0.45'); }
+        else { el.setAttribute('fill', 'transparent'); el.setAttribute('stroke', 'rgba(255,255,255,0.45)'); el.setAttribute('stroke-width', '1.6'); numEl.setAttribute('fill-opacity', state.quizMode ? '0.85' : '0.32'); }
+        if (inDef && deep.indexOf(k) !== -1) { el.setAttribute('stroke', '#00e676'); el.setAttribute('stroke-width', '3.6'); el.setAttribute('stroke-dasharray', '7,4'); }
       }
     });
 
     var rs = getRescueState();
-    var rescueActive = rs.active;
-
-    if (rescueActive && !state.quizMode) {
-      rescueGroup.setAttribute('opacity', '1');
-      rescueRect.setAttribute('x', rs.rx);
-
-      var rsx = state.my.x;
-      var rsy = state.my.y - 24;
-      var rex = rs.cx;
-      var rey = rs.cy;
-      var rdx = rex - rsx;
-      var rbend = rdx >= 0 ? -92 : 92;
-      var rcx = (rsx + rex) / 2 + rbend;
-      var rcy = (rsy + rey) / 2;
-
+    if (rs.active && !state.quizMode) {
+      rescueGroup.setAttribute('opacity', '1'); rescueRect.setAttribute('x', rs.rx);
+      var rsx = state.my.x, rsy = state.my.y - 24, rex = rs.cx, rey = rs.cy;
+      var rcx = (rsx + rex) / 2 + (rex - rsx >= 0 ? -92 : 92), rcy = (rsy + rey) / 2;
       rescueArcPath.setAttribute('d', 'M ' + rsx + ' ' + rsy + ' Q ' + rcx + ' ' + rcy + ' ' + rex + ' ' + rey);
-
-      var tMid = 0.52;
-      var mx = (1 - tMid) * (1 - tMid) * rsx + 2 * (1 - tMid) * tMid * rcx + tMid * tMid * rex;
-      var my = (1 - tMid) * (1 - tMid) * rsy + 2 * (1 - tMid) * tMid * rcy + tMid * tMid * rey;
-      rescueBadgeRect.setAttribute('x', mx - 49);
-      rescueBadgeRect.setAttribute('y', my - 16);
-      rescueBadgeText.setAttribute('x', mx);
-      rescueBadgeText.setAttribute('y', my + 6);
+      var mx = 0.2304 * rsx + 0.4992 * rcx + 0.2704 * rex, my = 0.2304 * rsy + 0.4992 * rcy + 0.2704 * rey;
+      rescueBadgeRect.setAttribute('x', mx - 49); rescueBadgeRect.setAttribute('y', my - 16);
+      rescueBadgeText.setAttribute('x', mx); rescueBadgeText.setAttribute('y', my + 6);
     } else {
       rescueGroup.setAttribute('opacity', '0');
     }
 
     if (state.quizMode) {
-      examIndicator.classList.add('vis');
-      examCourtTapArea.style.display = 'block';
-      ballGroup.style.cursor = 'pointer';
-    } else {
-      examIndicator.classList.remove('vis');
-      examCourtTapArea.style.display = 'none';
-      ballGroup.style.cursor = 'grab';
-    }
-
-    if (state.quizMode) {
-      shotPath.setAttribute('d', '');
-      bouncePath.setAttribute('d', '');
-      bounceEnd.setAttribute('opacity', '0');
-      netBadge.style.display = 'none';
-
+      examIndicator.classList.add('vis'); examCourtTapArea.style.display = 'block'; ballGroup.style.cursor = 'pointer';
+      shotPath.setAttribute('d', ''); bouncePath.setAttribute('d', ''); bounceEnd.setAttribute('opacity', '0'); netBadge.style.display = 'none';
       if (state.resetWaiting) {
-        ballGroup.setAttribute('opacity', '0');
-        ballWrongCross.setAttribute('opacity', '0');
-        examShotArc.setAttribute('opacity', '0');
-        examShotArc.setAttribute('d', '');
+        ballGroup.setAttribute('opacity', '0'); ballWrongCross.setAttribute('opacity', '0'); examShotArc.setAttribute('opacity', '0');
       } else {
         ballGroup.setAttribute('opacity', '1');
-        var esx = state.my.x, esy = state.my.y - 22;
-        var eex = state.ball.x, eey = state.ball.y;
-        var edx = eex - esx;
-        var ebend = edx >= 0 ? -42 : 42;
-        var ecx = (esx + eex) / 2 + ebend;
-        var ecy = (esy + eey) / 2;
+        var esx = state.my.x, esy = state.my.y - 22, eex = state.ball.x, eey = state.ball.y;
+        var ecx = (esx + eex) / 2 + (eex - esx >= 0 ? -42 : 42), ecy = (esy + eey) / 2;
         examShotArc.setAttribute('d', 'M ' + esx + ' ' + esy + ' Q ' + ecx + ' ' + ecy + ' ' + eex + ' ' + eey);
         examShotArc.setAttribute('opacity', '1');
-
-        ballVis.setAttribute('cx', state.ball.x);
-        ballVis.setAttribute('cy', state.ball.y);
-        ballHit.setAttribute('cx', state.ball.x);
-        ballHit.setAttribute('cy', state.ball.y);
-        ballVis.setAttribute('r', '10.5');
-
-        if (state.wrongShot) {
-          ballWrongCross.setAttribute('transform', 'translate(' + state.ball.x + ',' + state.ball.y + ')');
-          ballWrongCross.setAttribute('opacity', '1');
-        } else {
-          ballWrongCross.setAttribute('opacity', '0');
-        }
+        ballVis.setAttribute('cx', eex); ballVis.setAttribute('cy', eey); ballHit.setAttribute('cx', eex); ballHit.setAttribute('cy', eey); ballVis.setAttribute('r', '10.5');
+        ballWrongCross.setAttribute('transform', 'translate(' + eex + ',' + eey + ')');
+        ballWrongCross.setAttribute('opacity', state.wrongShot ? '1' : '0');
       }
       return;
     }
 
-    ballGroup.setAttribute('opacity', '1');
-    examShotArc.setAttribute('opacity', '0');
-    examShotArc.setAttribute('d', '');
-    ballWrongCross.setAttribute('opacity', '0');
-    ballVis.setAttribute('r', '5.5');
-
-    if (rescueActive) {
-      shotPath.setAttribute('d', '');
-      bouncePath.setAttribute('d', '');
-      bounceEnd.setAttribute('opacity', '0');
-      netBadge.style.display = 'none';
-      ballVis.setAttribute('cx', rs.cx);
-      ballVis.setAttribute('cy', rs.cy);
-      ballHit.setAttribute('cx', rs.cx);
-      ballHit.setAttribute('cy', rs.cy);
+    ballGroup.setAttribute('opacity', '1'); examShotArc.setAttribute('opacity', '0'); ballWrongCross.setAttribute('opacity', '0'); ballVis.setAttribute('r', '5.5');
+    if (rs.active) {
+      shotPath.setAttribute('d', ''); bouncePath.setAttribute('d', ''); bounceEnd.setAttribute('opacity', '0'); netBadge.style.display = 'none';
+      ballVis.setAttribute('cx', rs.cx); ballVis.setAttribute('cy', rs.cy); ballHit.setAttribute('cx', rs.cx); ballHit.setAttribute('cy', rs.cy);
       return;
     }
 
     bounceEnd.setAttribute('opacity', '1');
-    var sx = state.my.x, sy = state.my.y - 22;
-    var ex = state.ball.x, ey = state.ball.y;
-
-    var oppAtNet = state.opp.y > 259.6;
-    var inBackBand = ex >= 85 && ex <= 433 && ey <= 165;
-    var isLob = oppAtNet && inBackBand;
-
-    var dx = ex - sx, dy = ey - sy;
-    var bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
-    var cx = (sx + ex) / 2 + bend;
-    var cy = (sy + ey) / 2;
+    var sx = state.my.x, sy = state.my.y - 22, ex = state.ball.x, ey = state.ball.y;
+    var isLob = state.opp.y > 259.6 && ex >= 85 && ex <= 433 && ey <= 165;
+    var dx = ex - sx, dy = ey - sy, bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
+    var cx = (sx + ex) / 2 + bend, cy = (sy + ey) / 2;
     shotPath.setAttribute('d', 'M ' + sx + ' ' + sy + ' Q ' + cx + ' ' + cy + ' ' + ex + ' ' + ey);
+    var len = Math.hypot(dx, dy) || 1, bx = ex + (dx / len) * 72, by = ey + (dy / len) * 72;
+    bouncePath.setAttribute('d', 'M ' + ex + ' ' + ey + ' Q ' + ((ex + bx) / 2 + bend * 0.25) + ' ' + ((ey + by) / 2) + ' ' + bx + ' ' + by);
+    bounceEnd.setAttribute('cx', bx); bounceEnd.setAttribute('cy', by);
+    ballVis.setAttribute('cx', bx); ballVis.setAttribute('cy', by); ballHit.setAttribute('cx', bx); ballHit.setAttribute('cy', by);
 
-    var len = Math.hypot(dx, dy) || 1;
-    var ux = dx / len, uy = dy / len;
-    var bx = ex + ux * 72, by = ey + uy * 72;
-    var bcx = (ex + bx) / 2 + (bend * 0.25);
-    var bcy = (ey + by) / 2;
-    bouncePath.setAttribute('d', 'M ' + ex + ' ' + ey + ' Q ' + bcx + ' ' + bcy + ' ' + bx + ' ' + by);
-    bounceEnd.setAttribute('cx', bx);
-    bounceEnd.setAttribute('cy', by);
-
-    ballVis.setAttribute('cx', bx);
-    ballVis.setAttribute('cy', by);
-    ballHit.setAttribute('cx', bx);
-    ballHit.setAttribute('cy', by);
-
-    var showNetHeight = state.my.y >= 775.4 && state.my.y <= 995;
-    if (showNetHeight) {
+    if (state.my.y >= 775.4 && state.my.y <= 995) {
       netBadge.style.display = 'block';
-      var tNet = 0.5;
-      var netX = (1 - tNet) * (1 - tNet) * sx + 2 * (1 - tNet) * tNet * cx + tNet * tNet * ex;
-      netTick.setAttribute('x1', netX);
-      netTick.setAttribute('x2', netX);
-      var w = isLob ? 156 : 106;
-      netBadgeRect.setAttribute('x', netX - w / 2);
-      netBadgeRect.setAttribute('width', w);
-      netBadgeText.setAttribute('x', netX);
-      netBadgeText.textContent = isLob ? '▲ СВЕЧА >2,5 м' : '▲ 1,0 м';
+      var netX = 0.25 * sx + 0.5 * cx + 0.25 * ex, w = isLob ? 156 : 106;
+      netTick.setAttribute('x1', netX); netTick.setAttribute('x2', netX);
+      netBadgeRect.setAttribute('x', netX - w / 2); netBadgeRect.setAttribute('width', w);
+      netBadgeText.setAttribute('x', netX); netBadgeText.textContent = isLob ? '▲ СВЕЧА >2,5 м' : '▲ 1,0 м';
     } else {
       netBadge.style.display = 'none';
     }
   }
 
-  function resetQuiz() {
-    state.revealed = {};
-    state.hitOrder = [];
-    state.wrongShot = false;
-  }
+  function resetQuiz() { state.revealed = {}; state.hitOrder = []; state.wrongShot = false; }
 
   function evaluateExamShot(px, py, k) {
-    state.resetWaiting = false;
-    state.ball.x = px;
-    state.ball.y = py;
-
-    var cols = computeColors();
-    var rs = getRescueState();
-    var inDefenseZone = state.my.y >= 835.5;
-    var deepKeys = ['A', 'C', 'B'];
-
-    var inRescue = isPointInRescueZone(px, py, rs);
-    var isGreenTarget = k && cols[k] === 'green';
-    var isDashedDefenseTarget = k && inDefenseZone && deepKeys.indexOf(k) !== -1;
-
-    if (k) {
-      state.currentTarget = k;
-      state.revealed[k] = true;
-    }
-
-    if (inRescue || isGreenTarget || isDashedDefenseTarget) {
-      state.wrongShot = false;
-      if (k && state.hitOrder.indexOf(k) === -1) {
-        state.hitOrder.push(k);
-      }
-    } else {
-      state.wrongShot = true;
-    }
-    render();
-  }
-
-  function registerTargetHit(k, pt) {
-    if (state.cleanCourt) return;
-    if (state.quizMode) {
-      var t = targets[k];
-      var px = pt ? pt.x : t.cx;
-      var py = pt ? pt.y : t.cy;
-      evaluateExamShot(px, py, k);
-      return;
-    }
-    state.resetWaiting = false;
-    state.wrongShot = false;
-    state.currentTarget = k;
-    var t2 = targets[k];
-    state.ball.x = t2.cx;
-    state.ball.y = t2.cy;
+    state.resetWaiting = false; state.ball.x = px; state.ball.y = py;
+    var cols = computeColors(), rs = getRescueState(), inDef = state.my.y >= 835.5;
+    var inRescue = rs.active && px >= rs.rx && px <= rs.rx + rs.rw && py >= rs.ry && py <= rs.ry + rs.rh;
+    if (k) { state.currentTarget = k; state.revealed[k] = true; }
+    state.wrongShot = !(inRescue || (k && cols[k] === 'green') || (k && inDef && ['A','C','B'].indexOf(k) !== -1));
     render();
   }
 
   Object.keys(targets).forEach(function(k) {
-    document.getElementById('t_' + k).addEventListener('pointerdown', function(e) {
+    $('t_' + k).addEventListener('pointerdown', function(e) {
       e.stopPropagation();
+      if (state.cleanCourt) return;
       var pt = getSvgPoint(e);
-      registerTargetHit(k, pt);
+      if (state.quizMode) { evaluateExamShot(pt.x, pt.y, k); return; }
+      state.resetWaiting = false; state.wrongShot = false; state.currentTarget = k;
+      state.ball.x = targets[k].cx; state.ball.y = targets[k].cy;
+      render();
     });
   });
 
   examCourtTapArea.addEventListener('pointerdown', function(e) {
     if (!state.quizMode || state.cleanCourt) return;
     e.stopPropagation();
-    var pt = getSvgPoint(e);
-    var px = Math.max(46, Math.min(472, pt.x));
-    var py = Math.max(48, Math.min(508, pt.y));
-    var k = findTargetAtPoint(px, py);
-    evaluateExamShot(px, py, k);
+    var pt = getSvgPoint(e), px = Math.max(46, Math.min(472, pt.x)), py = Math.max(48, Math.min(508, pt.y));
+    evaluateExamShot(px, py, findTargetAtPoint(px, py));
   });
 
-  // Кружок на сетке в левом коридоре — включение/отключение режима «Пустой корт»
-  document.getElementById('cleanCourtBtn').addEventListener('pointerdown', function(e) {
-    e.stopPropagation();
-    state.cleanCourt = !state.cleanCourt;
-    if (state.cleanCourt) {
-      if (state.animId) cancelAnimationFrame(state.animId);
-      state.quizMode = false;
-      state.resetWaiting = false;
-      examBanner.classList.remove('exam-banner-anim');
-      examBanner.setAttribute('opacity', '0');
-      showToast('🧹 Пустой корт ВКЛ');
-    } else {
-      showToast('🎾 Секторы и удары ВКЛ');
-    }
+  toggleGreenBtn.addEventListener('pointerdown', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    state.showGreenSector = !state.showGreenSector;
+    showToast(state.showGreenSector ? '🟢 Зелёный сектор ВКЛ' : '🟢 Зелёный сектор ВЫКЛ');
     render();
   });
 
-  // Зона 1: Левый верхний коридор — включение/скрытие детских зон "Светофор"
-  document.getElementById('topLeftAlleyBtn').addEventListener('pointerdown', function(e) {
-    e.stopPropagation();
-    state.kidsMode = !state.kidsMode;
+  toggleRedBtn.addEventListener('pointerdown', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    state.showRedSector = !state.showRedSector;
+    showToast(state.showRedSector ? '🔴 Красный сектор ВКЛ' : '🔴 Красный сектор ВЫКЛ');
+    render();
+  });
+
+  $('cleanCourtBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); state.cleanCourt = !state.cleanCourt;
+    if (state.cleanCourt) {
+      if (state.animId) cancelAnimationFrame(state.animId);
+      state.quizMode = false; state.resetWaiting = false;
+      examBanner.classList.remove('exam-banner-anim'); examBanner.setAttribute('opacity', '0');
+      showToast('🧹 Пустой корт ВКЛ');
+    } else showToast('🎾 Секторы и удары ВКЛ');
+    render();
+  });
+
+  $('topLeftAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); state.kidsMode = !state.kidsMode;
     kidsZones.setAttribute('opacity', state.kidsMode ? '1' : '0');
     showToast(state.kidsMode ? '👦 Детский режим «Светофор» ВКЛ' : '🎾 Детский режим «Светофор» ВЫКЛ');
     render();
   });
 
-  // Зона 3: Правый верхний коридор — включение/скрытие "Коридора Запаса"
-  document.getElementById('topRightAlleyBtn').addEventListener('pointerdown', function(e) {
-    e.stopPropagation();
-    state.showMargin = !state.showMargin;
+  $('topRightAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); state.showMargin = !state.showMargin;
     marginCorridorGroup.setAttribute('opacity', state.showMargin ? '1' : '0');
     showToast(state.showMargin ? '🚧 Коридор запаса ВКЛ' : '🚧 Коридор запаса ВЫКЛ');
   });
 
-  // Зона 2: Левый нижний коридор — включение/скрытие взрослых зон
-  document.getElementById('leftAlleyBtn').addEventListener('pointerdown', function(e) {
-    e.stopPropagation();
-    state.showAdult = !state.showAdult;
+  $('leftAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); state.showAdult = !state.showAdult;
     adultZones.setAttribute('opacity', state.showAdult ? '1' : '0');
   });
 
-  // Зона 4: Правый нижний коридор — режим Экзамен (отключен при пустом корте)
-  document.getElementById('rightAlleyBtn').addEventListener('pointerdown', function(e) {
-    e.stopPropagation();
-    if (state.cleanCourt) return;
-    state.quizMode = !state.quizMode;
-    resetQuiz();
-    if (state.quizMode) {
-      state.ball.x = 259;
-      state.ball.y = 507;
-      state.resetWaiting = true;
-      triggerExamBanner();
-    } else {
-      state.resetWaiting = false;
-      examBanner.classList.remove('exam-banner-anim');
-      examBanner.setAttribute('opacity', '0');
-    }
+  $('rightAlleyBtn').addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); if (state.cleanCourt) return;
+    state.quizMode = !state.quizMode; resetQuiz();
+    if (state.quizMode) { state.ball.x = 259; state.ball.y = 507; state.resetWaiting = true; triggerExamBanner(); }
+    else { state.resetWaiting = false; examBanner.classList.remove('exam-banner-anim'); examBanner.setAttribute('opacity', '0'); }
     render();
   });
 
   function getSvgPoint(evt) {
-    var pt = svg.createSVGPoint();
-    pt.x = evt.clientX;
-    pt.y = evt.clientY;
+    var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
 
   var dragTarget = null;
-  function startDrag(type, e) {
-    e.preventDefault();
-    e.stopPropagation();
-    dragTarget = type;
-  }
-  myEl.addEventListener('pointerdown', function(e) { startDrag('my', e); });
-  oppEl.addEventListener('pointerdown', function(e) { startDrag('opp', e); });
+  myEl.addEventListener('pointerdown', function(e) { e.preventDefault(); e.stopPropagation(); dragTarget = 'my'; });
+  oppEl.addEventListener('pointerdown', function(e) { e.preventDefault(); e.stopPropagation(); dragTarget = 'opp'; });
   ballGroup.addEventListener('pointerdown', function(e) {
     if (state.cleanCourt) return;
-    if (state.quizMode) {
-      e.stopPropagation();
-      var pt = getSvgPoint(e);
-      var k = findTargetAtPoint(pt.x, pt.y);
-      evaluateExamShot(pt.x, pt.y, k);
-      return;
-    }
-    startDrag('ball', e);
+    if (state.quizMode) { e.stopPropagation(); var pt = getSvgPoint(e); evaluateExamShot(pt.x, pt.y, findTargetAtPoint(pt.x, pt.y)); return; }
+    e.preventDefault(); e.stopPropagation(); dragTarget = 'ball';
   });
 
   window.addEventListener('pointermove', function(e) {
@@ -837,111 +629,60 @@ window.addEventListener('DOMContentLoaded', function() {
     e.preventDefault();
     var p = getSvgPoint(e);
     if (dragTarget === 'my') {
-      state.my.x = Math.max(46, Math.min(472, p.x));
-      state.my.y = Math.max(545, Math.min(995, p.y));
-      if (state.quizMode) {
-        resetQuiz();
-        state.resetWaiting = true;
-      }
+      state.my.x = Math.max(46, Math.min(472, p.x)); state.my.y = Math.max(545, Math.min(995, p.y));
+      if (state.quizMode) { resetQuiz(); state.resetWaiting = true; }
     } else if (dragTarget === 'opp') {
-      state.opp.x = Math.max(46, Math.min(472, p.x));
-      state.opp.y = Math.max(58, Math.min(496, p.y));
-      if (state.quizMode) {
-        resetQuiz();
-        state.resetWaiting = true;
-      }
+      state.opp.x = Math.max(46, Math.min(472, p.x)); state.opp.y = Math.max(58, Math.min(496, p.y));
+      if (state.quizMode) { resetQuiz(); state.resetWaiting = true; }
     } else if (dragTarget === 'ball' && !state.quizMode && !state.cleanCourt) {
-      state.resetWaiting = false;
-      state.wrongShot = false;
-      state.ball.x = Math.max(85, Math.min(433, p.x));
-      state.ball.y = Math.max(40, Math.min(508, p.y));
+      state.resetWaiting = false; state.wrongShot = false;
+      state.ball.x = Math.max(85, Math.min(433, p.x)); state.ball.y = Math.max(40, Math.min(508, p.y));
     }
     render();
   }, {passive: false});
 
-  window.addEventListener('pointerup', function() {
-    dragTarget = null;
-  });
+  window.addEventListener('pointerup', function() { dragTarget = null; });
 
-  document.getElementById('playBtn').addEventListener('click', function() {
-    if (state.cleanCourt) {
-      showToast('🧹 Включен режим «Пустой корт»');
-      return;
-    }
-    if (state.quizMode) {
-      showToast('🎓 Нажмите на зону удара на половине соперника');
-      return;
-    }
-
+  $('playBtn').addEventListener('click', function() {
+    if (state.cleanCourt) { showToast('🧹 Включен режим «Пустой корт»'); return; }
+    if (state.quizMode) { showToast('🎓 Нажмите на зону удара на половине соперника'); return; }
     var rs = getRescueState();
     if (rs.active) {
       if (state.animId) cancelAnimationFrame(state.animId);
-      var rsx = state.my.x, rsy = state.my.y - 24;
-      var rex = rs.cx, rey = rs.cy;
-      var rdx = rex - rsx;
-      var rbend = rdx >= 0 ? -92 : 92;
-      var rcx = (rsx + rex) / 2 + rbend;
-      var rcy = (rsy + rey) / 2;
-      var rStart = performance.now();
-      var rDur = 850;
-      function stepRescue(now) {
-        var t = Math.min(1, (now - rStart) / rDur);
-        var bx = (1 - t) * (1 - t) * rsx + 2 * (1 - t) * t * rcx + t * t * rex;
-        var by = (1 - t) * (1 - t) * rsy + 2 * (1 - t) * t * rcy + t * t * rey;
-        ballVis.setAttribute('cx', bx);
-        ballVis.setAttribute('cy', by);
+      var rsx = state.my.x, rsy = state.my.y - 24, rex = rs.cx, rey = rs.cy;
+      var rcx = (rsx + rex) / 2 + (rex - rsx >= 0 ? -92 : 92), rcy = (rsy + rey) / 2, rStart = performance.now();
+      function stepR(now) {
+        var t = Math.min(1, (now - rStart) / 850);
+        ballVis.setAttribute('cx', (1-t)*(1-t)*rsx + 2*(1-t)*t*rcx + t*t*rex);
+        ballVis.setAttribute('cy', (1-t)*(1-t)*rsy + 2*(1-t)*t*rcy + t*t*rey);
         ballVis.setAttribute('r', 5.5 + Math.sin(t * Math.PI) * 3.5);
-        if (t < 1) {
-          state.animId = requestAnimationFrame(stepRescue);
-        } else {
-          ballVis.setAttribute('r', 5.5);
-          ballVis.setAttribute('cx', rex);
-          ballVis.setAttribute('cy', rey);
-        }
+        if (t < 1) state.animId = requestAnimationFrame(stepR);
+        else { ballVis.setAttribute('r', 5.5); ballVis.setAttribute('cx', rex); ballVis.setAttribute('cy', rey); }
       }
-      state.animId = requestAnimationFrame(stepRescue);
+      state.animId = requestAnimationFrame(stepR);
       return;
     }
 
-    var cols = computeColors();
-    var greenKeys = orderedKeys.filter(function(k) { return cols[k] === 'green'; });
+    var cols = computeColors(), greenKeys = orderedKeys.filter(function(k) { return cols[k] === 'green'; });
     if (greenKeys.length > 0) {
-      var curIdx = greenKeys.indexOf(state.currentTarget);
-      var nextIdx = (curIdx + 1) % greenKeys.length;
-      state.currentTarget = greenKeys[nextIdx];
-      state.ball.x = targets[state.currentTarget].cx;
-      state.ball.y = targets[state.currentTarget].cy;
+      state.currentTarget = greenKeys[(greenKeys.indexOf(state.currentTarget) + 1) % greenKeys.length];
+      state.ball.x = targets[state.currentTarget].cx; state.ball.y = targets[state.currentTarget].cy;
       render();
     }
 
     if (state.animId) cancelAnimationFrame(state.animId);
-    var sx = state.my.x, sy = state.my.y - 22;
-    var ex = state.ball.x, ey = state.ball.y;
-    var oppAtNet = state.opp.y > 259.6;
-    var isLob = oppAtNet && ex >= 85 && ex <= 433 && ey <= 165;
-    var dx = ex - sx, dy = ey - sy;
-    var bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
-    var cx = (sx + ex) / 2 + bend, cy = (sy + ey) / 2;
-    var len = Math.hypot(dx, dy) || 1;
-    var endX = ex + (dx / len) * 72;
-    var endY = ey + (dy / len) * 72;
-    var start = performance.now();
-    var dur = isLob ? 950 : 650;
-
+    var sx = state.my.x, sy = state.my.y - 22, ex = state.ball.x, ey = state.ball.y;
+    var isLob = state.opp.y > 259.6 && ex >= 85 && ex <= 433 && ey <= 165;
+    var dx = ex - sx, dy = ey - sy, bend = isLob ? (dx >= 0 ? -95 : 95) : (dx >= 0 ? -36 : 36);
+    var cx = (sx + ex) / 2 + bend, cy = (sy + ey) / 2, len = Math.hypot(dx, dy) || 1;
+    var endX = ex + (dx / len) * 72, endY = ey + (dy / len) * 72, start = performance.now(), dur = isLob ? 950 : 650;
     function step(now) {
       var t = Math.min(1, (now - start) / dur);
-      var bx = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex;
-      var by = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
-      ballVis.setAttribute('cx', bx);
-      ballVis.setAttribute('cy', by);
+      ballVis.setAttribute('cx', (1-t)*(1-t)*sx + 2*(1-t)*t*cx + t*t*ex);
+      ballVis.setAttribute('cy', (1-t)*(1-t)*sy + 2*(1-t)*t*cy + t*t*ey);
       ballVis.setAttribute('r', 5.5 + Math.sin(t * Math.PI) * 3.5);
-      if (t < 1) {
-        state.animId = requestAnimationFrame(step);
-      } else {
-        ballVis.setAttribute('r', 5.5);
-        ballVis.setAttribute('cx', endX);
-        ballVis.setAttribute('cy', endY);
-      }
+      if (t < 1) state.animId = requestAnimationFrame(step);
+      else { ballVis.setAttribute('r', 5.5); ballVis.setAttribute('cx', endX); ballVis.setAttribute('cy', endY); }
     }
     state.animId = requestAnimationFrame(step);
   });
