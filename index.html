@@ -7,31 +7,32 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{width:100%;height:100%;background:#263042;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none}
-#app{display:flex;flex-direction:column;width:100%;height:100%;max-width:680px;margin:0 auto;position:relative;padding-bottom:8px}
-#courtWrap{flex:1;width:100%;height:calc(100% - 54px);display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden;min-height:0}
+#app{display:flex;flex-direction:column;width:100%;height:100%;max-width:680px;margin:0 auto;position:relative;padding-bottom:6px}
+#courtWrap{flex:1;width:100%;height:calc(100% - 50px);display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden;min-height:0}
 svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block;touch-action:none}
-#bottomPanel{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px;background:#1b2230;border:1px solid #364259;border-radius:12px;height:46px;flex-shrink:0;width:fit-content;max-width:98%;margin:2px auto 0;position:relative;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-#phaseBox{font-size:11px;font-weight:800;letter-spacing:.2px;padding:4px 8px;border-radius:6px;background:#252f42;min-width:116px;max-width:162px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+#bottomPanel{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;background:#1b2230;border:1px solid #364259;border-radius:11px;height:42px;flex-shrink:0;width:fit-content;max-width:99%;margin:2px auto 0;position:relative;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#phaseBox{font-size:10.5px;font-weight:800;letter-spacing:.2px;padding:0 7px;height:30px;line-height:28px;border-radius:7px;background:#252f42;min-width:86px;max-width:136px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
 .p-attack{color:#ffea00;border:1px solid rgba(255,234,0,.55)}
 .p-prep{color:#ffd740;border:1px solid rgba(255,215,64,.45)}
 .p-def{color:#69f0ae;border:1px solid rgba(105,240,174,.45)}
 .k-attack{color:#00e676;border:1px solid rgba(0,230,118,.55)}
 .k-trap{color:#ff9100;border:1px solid rgba(255,145,0,.55)}
 .k-save{color:#80d8ff;border:1px solid rgba(128,216,255,.55)}
-.ctrl-group{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.sec-btn{width:32px;height:32px;border-radius:8px;border:1px solid #3a4760;background:#242e40;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;opacity:.42}
+.ctrl-group{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.sec-btn{width:28px;height:30px;border-radius:7px;border:1px solid #3a4760;background:#242e40;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;opacity:.42}
 .sec-btn:active{transform:scale(.94)}
 .sec-btn.active{opacity:1}
 #toggleGreenBtn.active{border-color:rgba(0,230,118,.8);background:rgba(0,230,118,.18);box-shadow:0 0 8px rgba(0,230,118,.25)}
 #toggleRedBtn.active{border-color:rgba(255,23,68,.8);background:rgba(255,23,68,.2);box-shadow:0 0 8px rgba(255,23,68,.25)}
-.dot-green{width:12px;height:12px;border-radius:50%;background:#00e676;box-shadow:0 0 4px #00e676;pointer-events:none}
-.dot-red{width:12px;height:12px;border-radius:50%;background:#ff1744;box-shadow:0 0 4px #ff1744;pointer-events:none}
-#playBtn{width:34px;height:32px;border:none;border-radius:8px;background:#2196f3;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(33,150,243,.4);flex-shrink:0}
+.dot-green{width:11px;height:11px;border-radius:50%;background:#00e676;box-shadow:0 0 4px #00e676;pointer-events:none}
+.dot-red{width:11px;height:11px;border-radius:50%;background:#ff1744;box-shadow:0 0 4px #ff1744;pointer-events:none}
+#playBtn{width:32px;height:30px;border:none;border-radius:7px;background:#2196f3;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(33,150,243,.4);flex-shrink:0}
 #playBtn:active{transform:scale(.95)}
-#examIndicator,#lessonsBtn{font-size:11px;font-weight:800;letter-spacing:.2px;background:#242e40;color:#cbd5e1;height:32px;padding:0 9px;border-radius:8px;border:1px solid #3a4760;display:flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:all .15s}
+#examIndicator,#lessonsBtn{font-size:10.5px;font-weight:800;letter-spacing:.2px;background:#242e40;color:#cbd5e1;height:30px;padding:0 8px;border-radius:7px;border:1px solid #3a4760;display:flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:all .15s}
 #examIndicator:active,#lessonsBtn:active{transform:scale(.95)}
 #examIndicator.active{background:rgba(255,234,0,.2);color:#ffea00;border-color:rgba(255,234,0,.8);box-shadow:0 0 8px rgba(255,234,0,.22)}
-#lessonsBtn.active{background:rgba(0,230,118,.2);color:#00e676;border-color:rgba(0,230,118,.8);box-shadow:0 0 8px rgba(0,230,118,.22)}
+#lessonsBtn{background:#00e676;color:#0b131e;border-color:#69f0ae;font-weight:900;box-shadow:0 0 10px rgba(0,230,118,.42)}
+#lessonsBtn.active{background:#00c853;color:#ffffff;border-color:#b9f6ca;box-shadow:0 0 12px rgba(0,230,118,.6)}
 #lessonCard{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:94%;max-width:460px;background:rgba(21,28,40,.96);border:1.5px solid #00e676;border-radius:14px;padding:12px 14px;z-index:60;box-shadow:0 10px 28px rgba(0,0,0,.55);display:none;flex-direction:column;gap:8px;backdrop-filter:blur(6px)}
 #lessonCard.show{display:flex}
 .lesson-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -45,7 +46,7 @@ svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block;touch-ac
 .l-btn:disabled{opacity:.35;cursor:default;transform:none}
 .l-btn-next{background:#00c853;color:#0b131e;border-color:#00e676;font-weight:800}
 .l-btn-close{background:transparent;border-color:transparent;color:#94a3b8;padding:5px 7px}
-#toast{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(23,30,43,.94);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #3a4760;pointer-events:none;opacity:0;transition:opacity .25s;z-index:50;white-space:nowrap}
+#toast{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);background:rgba(23,30,43,.94);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #3a4760;pointer-events:none;opacity:0;transition:opacity .25s;z-index:50;white-space:nowrap}
 #toast.show{opacity:1}
 .target-shape{cursor:pointer;transition:fill .18s,stroke .18s,opacity .18s}
 .target-num{font-size:24px;font-weight:900;fill:#ffffff;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:opacity .18s}
@@ -150,8 +151,8 @@ svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block;touch-ac
     </svg>
   </div>
   <div id="bottomPanel">
-    <button type="button" id="lessonsBtn" title="Пошаговое обучение">🎓 Уроки</button>
-    <div id="phaseBox" class="p-prep">Фаза: НЕЙТРАЛЬНАЯ</div>
+    <button type="button" id="lessonsBtn" title="Пошаговое обучение">🚀 Начинаем!</button>
+    <div id="phaseBox" class="p-prep">НЕЙТРАЛЬНАЯ</div>
     <div class="ctrl-group">
       <button type="button" id="toggleGreenBtn" class="sec-btn" title="Зелёный сектор"><span class="dot-green"></span></button>
       <button type="button" id="playBtn" title="Запуск удара">▶</button>
@@ -167,17 +168,18 @@ window.addEventListener('DOMContentLoaded',function(){
   var lessonsBtn=$('lessonsBtn'),lessonCard=$('lessonCard'),lessonTitle=$('lessonTitle'),lessonAge=$('lessonAge'),lessonText=$('lessonText'),lessonPrevBtn=$('lessonPrevBtn'),lessonNextBtn=$('lessonNextBtn'),lessonCloseBtn=$('lessonCloseBtn');
   var state={my:{x:274,y:735},opp:{x:315,y:215},ball:{x:152.6,y:297.6},currentTarget:'D',showAdult:false,kidsMode:false,showMargin:false,quizMode:false,cleanCourt:false,showGreenSector:false,showRedSector:false,resetWaiting:false,wrongShot:false,ballShownAfterPlay:false,revealed:{},hitOrder:[],animId:null,lessonStep:-1};
   var lessons=[
-    {title:'Шаг 1. «Светофор»',age:'8 лет',text:'Двигай своего игрока пальцем по корту и смотри на цвет под ногами: зелёный — атакуй, оранжевый (горячая зона) — не застревай, синий — защищайся.',apply:function(){state.cleanCourt=true;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=true;state.showGreenSector=false;state.showRedSector=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','1');}},
-    {title:'Шаг 2. Свободное пространство',age:'8–8,5 лет',text:'Перетаскивай красного соперника в разные углы. Смотри, какие мишени загораются зелёным, и нажимай ▶ для проверки траектории удара.',apply:function(){state.cleanCourt=false;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');}},
-    {title:'Шаг 3. «Твой выбор»',age:'9 лет',text:'Тренер ставит игроков в позицию. Нажми на свободную зону соперника, куда нужно ударить. Таймера нет — подумай спокойно и проверь интуицию.',apply:function(){state.cleanCourt=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');state.quizMode=true;state.ballShownAfterPlay=false;resetQuiz();state.resetWaiting=true;}},
-    {title:'Шаг 4. Углы и защита',age:'9,5–10 лет',text:'Включи секторы кнопками с точками внизу или оттяни своего игрока далеко за заднюю линию при сопернике у сетки, чтобы увидеть жёлтую дугу спасения (▲ 2,5 м).',apply:function(){state.cleanCourt=false;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');}}
+    {title:'Шаг 1. «Светофор»',age:'8 лет',text:'Двигай своего игрока пальцем по корту и смотри на цвет под ногами: зелёный — атакуй, оранжевый (горячая зона) — не застревай, синий — защищайся.',apply:function(){state.cleanCourt=true;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=true;state.showGreenSector=false;state.showRedSector=false;state.showMargin=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','1');marginCorridorGroup.setAttribute('opacity','0');}},
+    {title:'Шаг 2. Свободное пространство',age:'8–8,5 лет',text:'Перетаскивай красного соперника в разные углы. Смотри, какие мишени загораются зелёным, и нажимай ▶ для проверки траектории удара.',apply:function(){state.cleanCourt=false;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;state.showMargin=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');marginCorridorGroup.setAttribute('opacity','0');}},
+    {title:'Шаг 3. «Твой выбор»',age:'9 лет',text:'Тренер ставит игроков в позицию. Нажми на свободную зону соперника, куда нужно ударить. Таймера нет — подумай спокойно и проверь интуицию.',apply:function(){state.cleanCourt=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;state.showMargin=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');marginCorridorGroup.setAttribute('opacity','0');state.quizMode=true;state.ballShownAfterPlay=false;resetQuiz();state.resetWaiting=true;}},
+    {title:'Шаг 4. Углы и защита',age:'9,5–10 лет',text:'Включи секторы кнопками с точками внизу или оттяни своего игрока далеко за заднюю линию при сопернике у сетки, чтобы увидеть жёлтую дугу спасения (▲ 2,5 м).',apply:function(){state.cleanCourt=false;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;state.showMargin=false;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');marginCorridorGroup.setAttribute('opacity','0');}},
+    {title:'Шаг 5. Коридор запаса',age:'8–10 лет',text:'Полосатиком отмечена опасная зона у самых линий. Целись в мишени с запасом от края корта, чтобы не ошибаться в аут при атаке!',apply:function(){state.cleanCourt=false;state.quizMode=false;state.resetWaiting=false;state.showAdult=false;state.kidsMode=false;state.showGreenSector=false;state.showRedSector=false;state.showMargin=true;adultZones.setAttribute('opacity','0');kidsZones.setAttribute('opacity','0');marginCorridorGroup.setAttribute('opacity','1');}}
   ];
   var targets={A:{x:114.6,y:60,w:76,h:76,cx:152.6,cy:98,type:'rect',num:'5'},C:{x:221,y:60,w:76,h:76,cx:259,cy:98,type:'rect',num:'6'},B:{x:327.4,y:60,w:76,h:76,cx:365.4,cy:98,type:'rect',num:'7'},D:{x:114.6,y:259.6,w:76,h:76,cx:152.6,cy:297.6,type:'rect',num:'3'},J:{x:327.4,y:259.6,w:76,h:76,cx:365.4,cy:297.6,type:'rect',num:'4'},G:{pts:[[114.6,517.5],[224.6,517.5],[114.6,455.5]],cx:150,cy:497,type:'poly',num:'1'},E:{pts:[[403.4,517.5],[293.4,517.5],[403.4,455.5]],cx:368,cy:497,type:'poly',num:'2'}};
   var orderedKeys=['G','E','D','J','A','C','B'];
   function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove('show');},1800);}
   function setLessonStep(idx){
     state.lessonStep=idx;
-    if(idx<0){lessonCard.classList.remove('show');lessonsBtn.classList.remove('active');render();return;}
+    if(idx<0){lessonCard.classList.remove('show');lessonsBtn.classList.remove('active');state.showMargin=false;marginCorridorGroup.setAttribute('opacity','0');render();return;}
     var item=lessons[idx];lessonTitle.textContent=item.title;lessonAge.textContent=item.age;lessonText.textContent=item.text;
     lessonPrevBtn.disabled=(idx===0);lessonNextBtn.textContent=(idx===lessons.length-1)?'Готово ✓':'Далее →';
     lessonCard.classList.add('show');lessonsBtn.classList.add('active');item.apply();render();
@@ -229,14 +231,14 @@ window.addEventListener('DOMContentLoaded',function(){
   }
   function updatePhase(){
     if(state.kidsMode){
-      if(state.my.y<723.8){phaseBox.textContent='⚡ АТАКА: Забиваем в угол!';phaseBox.className='k-attack';}
-      else if(state.my.y<875){phaseBox.textContent='🔥 ГОРЯЧАЯ ЗОНА: Не застревай!';phaseBox.className='k-trap';}
+      if(state.my.y<723.8){phaseBox.textContent='⚡ АТАКА!';phaseBox.className='k-attack';}
+      else if(state.my.y<875){phaseBox.textContent='🔥 ГОРЯЧАЯ ЗОНА';phaseBox.className='k-trap';}
       else{phaseBox.textContent='🛡️ ЗАЩИТА';phaseBox.className='k-save';}
       return;
     }
-    if(state.my.y<676.5){phaseBox.textContent='Фаза: АТАКА';phaseBox.className='p-attack';}
-    else if(state.my.y<835.5){phaseBox.textContent='Фаза: НЕЙТРАЛЬНАЯ';phaseBox.className='p-prep';}
-    else{phaseBox.textContent='Фаза: ЗАЩИТА';phaseBox.className='p-def';}
+    if(state.my.y<676.5){phaseBox.textContent='АТАКА';phaseBox.className='p-attack';}
+    else if(state.my.y<835.5){phaseBox.textContent='НЕЙТРАЛЬНАЯ';phaseBox.className='p-prep';}
+    else{phaseBox.textContent='ЗАЩИТА';phaseBox.className='p-def';}
   }
   function getRescueState(){var inL=state.my.x<=85&&state.my.y>775.4,inR=state.my.x>=433&&state.my.y>775.4,active=inL||inR||(state.my.y>=835.5&&circleIntersectsRect(state.opp.x,state.opp.y,45,221,60,76,76)),rx=(inL||(!inR&&state.my.x<=259))?173.8:114.6;return{active:active,rx:rx,rw:229.6,ry:60,rh:115.2,cx:rx+114.8,cy:117.6};}
   function findTargetAtPoint(px,py){var keys=Object.keys(targets);for(var i=0;i<keys.length;i++){var k=keys[i],t=targets[k];if(t.type==='rect'?(px>=t.x&&px<=t.x+t.w&&py>=t.y&&py<=t.y+t.h):(Math.hypot(px-t.cx,py-t.cy)<=44))return k;}return null;}
@@ -316,18 +318,8 @@ window.addEventListener('DOMContentLoaded',function(){
     var cols=computeColors(),greenKeys=orderedKeys.filter(function(k){return cols[k]==='green';});
     if(greenKeys.length>0){state.currentTarget=greenKeys[(greenKeys.indexOf(state.currentTarget)+1)%greenKeys.length];state.ball.x=targets[state.currentTarget].cx;state.ball.y=targets[state.currentTarget].cy;}
     render();if(state.animId)cancelAnimationFrame(state.animId);
-    var sx=state.my.x,sy=state.my.y-22,ex=state.ball.x,ey=state.ball.y;
-    var isLob=state.opp.y>259.6&&ex>=85&&ex<=433&&ey<=165;
-    var dx=ex-sx,dy=ey-sy,bend=isLob?(dx>=0?-95:95):(dx>=0?-36:36);
-    var cx=(sx+ex)/2+bend,cy=(sy+ey)/2,start=performance.now(),dur=isLob?950:650;
-    function step(now){
-      var t=Math.min(1,(now-start)/dur);
-      ballVis.setAttribute('cx',(1-t)*(1-t)*sx+2*(1-t)*t*cx+t*t*ex);
-      ballVis.setAttribute('cy',(1-t)*(1-t)*sy+2*(1-t)*t*cy+t*t*ey);
-      ballVis.setAttribute('r',15+Math.sin(t*Math.PI)*9);
-      if(t<1)state.animId=requestAnimationFrame(step);
-      else{ballVis.setAttribute('r',15);ballVis.setAttribute('cx',ex);ballVis.setAttribute('cy',ey);}
-    }
+    var sx=state.my.x,sy=state.my.y-22,ex=state.ball.x,ey=state.ball.y,isLob=state.opp.y>259.6&&ex>=85&&ex<=433&&ey<=165,dx=ex-sx,dy=ey-sy,bend=isLob?(dx>=0?-95:95):(dx>=0?-36:36),cx=(sx+ex)/2+bend,cy=(sy+ey)/2,start=performance.now(),dur=isLob?950:650;
+    function step(now){var t=Math.min(1,(now-start)/dur);ballVis.setAttribute('cx',(1-t)*(1-t)*sx+2*(1-t)*t*cx+t*t*ex);ballVis.setAttribute('cy',(1-t)*(1-t)*sy+2*(1-t)*t*cy+t*t*ey);ballVis.setAttribute('r',15+Math.sin(t*Math.PI)*9);if(t<1)state.animId=requestAnimationFrame(step);else{ballVis.setAttribute('r',15);ballVis.setAttribute('cx',ex);ballVis.setAttribute('cy',ey);}}
     state.animId=requestAnimationFrame(step);
   });
   render();
