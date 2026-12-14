@@ -85,6 +85,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <line x1="42" y1="490" x2="518" y2="490" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 6"/>
 <circle cx="42" cy="490" r="7" fill="#334155" stroke="#fff" stroke-width="2"/><circle cx="518" cy="490" r="7" fill="#334155" stroke="#fff" stroke-width="2"/>
 </g>
+<text x="280" y="509" font-size="13" font-weight="600" fill="rgba(255,255,255,.60)" text-anchor="middle" pointer-events="none">EXAPETTII № 2026890911</text>
 <rect id="topLeftAlleyTrigger" x="61" y="110" width="55" height="380" fill="transparent" style="cursor:pointer"/>
 <rect id="bottomLeftAlleyTrigger" x="61" y="490" width="55" height="380" fill="transparent" style="cursor:pointer"/>
 <rect id="bottomRightAlleyTrigger" x="444" y="490" width="55" height="380" fill="transparent" style="cursor:pointer"/>
@@ -177,7 +178,6 @@ const redPl=document.getElementById('redPlayer'),whitePl=document.getElementById
 const redNorm=document.getElementById('redNormalPose'),redSrv=document.getElementById('redServePose'),redTrig=document.getElementById('redServeTrigger'),redDot=document.getElementById('redServeDot');
 const whiteNorm=document.getElementById('whiteNormalPose'),whiteRec=document.getElementById('whiteReceivePose');
 const srvGrp=document.getElementById('serveBoxGroup'),srvRect=document.getElementById('serveBoxRect'),srvOval=document.getElementById('serveSafeOval'),srvLbl=document.getElementById('serveBoxLabel'),srvPath=document.getElementById('servePath'),srvDot=document.getElementById('serveLandDot');
-
 const ACT_R=95,TOP_SRV_Y=285,W_MIN_Y=490,W_NET_Y=548,W_ATT_Y=645,RED_BASE_Y=228.75,DEF_Y=815,BACK_Y=798.75,CX=280;
 const pt=(x,y)=>({x,y});
 const topZones=Array.of(
@@ -189,6 +189,7 @@ const topZones=Array.of(
 {id:6,el:document.getElementById('tz_6'),n:document.getElementById('tn_6'),t:'rect',x:392,y:128,w:35,h:151,cx:409.5,cy:203.5,s:'red'},
 {id:7,el:document.getElementById('tz_7'),n:document.getElementById('tn_7'),t:'rect',x:176,y:128,w:201,h:44,cx:276.5,cy:150,s:'red'}
 );
+
 let showZ=false,showM=false,showOA=false,choiceMode=false,showFills=true,cyc=2,srvOn=false,srvPh=0;
 let ball={on:true,x:152,y:315,af:null};
 const red={el:redPl,x:342,y:205,minX:28,maxX:532,minY:58,maxY:466};
@@ -450,3 +451,5 @@ drawArc(initWp.x,initWp.y,152,315,true,{lbl:'2.5 m',b:.22,lob:false});
 </script>
 </body>
 </html>
+
+
