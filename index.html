@@ -24,6 +24,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 .top-zone-shape{stroke:rgba(15,23,42,.52);stroke-width:1.7;transition:fill .16s,stroke .16s}
 .top-zone-num{font-size:20px;font-weight:900;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(15,23,42,.7);stroke-width:3px;stroke-linejoin:round}
 .arc-label{font-weight:900;fill:#fde047;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(15,23,42,.92);stroke-linejoin:round}
+.start-hint{font-size:21px;font-weight:500;fill:#f8fafc;text-anchor:start;pointer-events:none}
 </style>
 </head>
 <body>
@@ -33,7 +34,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <defs>
 <pattern id="hazardPattern" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#d4a017"/><rect width="8" height="18" fill="#18181b"/></pattern>
 <mask id="topMarginMask"><rect width="560" height="980" fill="#000"/><rect x="116" y="110" width="328" height="380" fill="#fff"/><rect x="149" y="143" width="262" height="347" fill="#000"/></mask>
-<marker id="arrowGreen" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1L11 6L1 11z" fill="#22c55e"/></marker>
+<marker id="arrowYellow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1L11 6L1 11z" fill="#fde047"/></marker>
 <marker id="arrowRed" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1L11 6L1 11z" fill="#f87171"/></marker>
 </defs>
 <rect width="560" height="980" fill="#1e5631"/>
@@ -65,10 +66,10 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <rect id="tz_1" class="top-zone-shape" x="129" y="425" width="127.25" height="45" fill="#16a34a"/><text id="tn_1" x="192.6" y="447.5" class="top-zone-num">1</text>
 <rect id="tz_2" class="top-zone-shape" x="303.75" y="425" width="128.25" height="45" fill="#16a34a"/><text id="tn_2" x="367.9" y="447.5" class="top-zone-num">2</text>
 <polygon id="tz_3" class="top-zone-shape" points="129,296 226,296 129,405" fill="#16a34a"/><text id="tn_3" x="158" y="330" class="top-zone-num">3</text>
-<polygon id="tz_4" class="top-zone-shape" points="426,296 331,296 426,405" fill="#16a34a"/><text id="tn_4" x="397" y="330" class="top-zone-num">4</text>
+<polygon id="tz_4" class="top-zone-shape" points="426,296 331,296 426,405" fill="#ff0000"/><text id="tn_4" x="397" y="330" class="top-zone-num">4</text>
 <rect id="tz_5" class="top-zone-shape" x="129" y="128" width="34" height="143" fill="#16a34a"/><text id="tn_5" x="146" y="236" class="top-zone-num">5</text>
-<rect id="tz_6" class="top-zone-shape" x="392" y="128" width="35" height="151" fill="#16a34a"/><text id="tn_6" x="409.5" y="203.5" class="top-zone-num">6</text>
-<rect id="tz_7" class="top-zone-shape" x="176" y="128" width="201" height="44" fill="#16a34a"/><text id="tn_7" x="336" y="148" class="top-zone-num">7</text>
+<rect id="tz_6" class="top-zone-shape" x="392" y="128" width="35" height="151" fill="#ff0000"/><text id="tn_6" x="409.5" y="203.5" class="top-zone-num">6</text>
+<rect id="tz_7" class="top-zone-shape" x="176" y="128" width="201" height="44" fill="#ff0000"/><text id="tn_7" x="336" y="148" class="top-zone-num">7</text>
 <g id="topHiddenZoneGroup" style="display:none"><rect id="tz_8" class="top-zone-shape" x="208" y="148" width="144" height="63" fill="#16a34a"/><text id="tn_8" x="280" y="179.5" class="top-zone-num">8</text></g>
 </g>
 <g id="marginLayer" style="display:none" pointer-events="none">
@@ -88,10 +89,16 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <rect id="bottomLeftAlleyTrigger" x="61" y="490" width="55" height="380" fill="transparent" style="cursor:pointer"/>
 <rect id="bottomRightAlleyTrigger" x="444" y="490" width="55" height="380" fill="transparent" style="cursor:pointer"/>
 <rect id="shotTapArea" x="61" y="110" width="438" height="380" fill="transparent" style="cursor:pointer"/>
+<g id="startHintLayer" pointer-events="none">
+<text x="132" y="678" class="start-hint">двигай</text>
+<text x="132" y="720" class="start-hint">игроков,</text>
+<text x="132" y="752" class="start-hint">выбирай</text>
+<text x="132" y="784" class="start-hint">комбинацию</text>
+</g>
 <g id="trajectoriesLayer" pointer-events="none"></g>
-<g id="activeBallGroup" style="display:none;cursor:grab">
+<g id="activeBallGroup" style="display:block;cursor:grab" transform="translate(152.0,315.0)">
 <circle cy="4" r="15" fill="rgba(0,0,0,.35)"/>
-<circle id="ballCircle" r="15" fill="#fde047" stroke="#111827" stroke-width="2.2"/>
+<circle id="ballCircle" r="15" fill="#ffea00" stroke="#111827" stroke-width="2.2"/>
 <path d="M-10 -10Q0 0-10 10M10 -10Q0 0 10 10" fill="none" stroke="#fff" stroke-width="2" opacity=".88"/>
 <circle r="34" fill="transparent"/>
 <g id="ballErrorCross" style="display:none" pointer-events="none">
@@ -99,7 +106,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <line x1="-18" y1="-18" x2="18" y2="18" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/><line x1="18" y1="-18" x2="-18" y2="18" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
 </g>
 </g>
-<g id="redPlayer" class="player-group" transform="translate(276.5,150)">
+<g id="redPlayer" class="player-group" transform="translate(342,205)">
 <circle cy="-12" r="46" fill="transparent"/>
 <g id="redNormalPose">
 <ellipse cy="24" rx="18" ry="6" fill="rgba(0,0,0,.35)"/>
@@ -125,7 +132,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <circle id="redServeDot" r="8" fill="#ff1744" stroke="#fff" stroke-width="2.2"/><circle r="22" fill="transparent"/>
 </g>
 </g>
-<g id="whitePlayer" class="player-group" transform="translate(280,845)">
+<g id="whitePlayer" class="player-group" transform="translate(372,825)">
 <circle cy="-12" r="46" fill="transparent"/>
 <g id="whiteNormalPose">
 <ellipse cy="24" rx="18" ry="6" fill="rgba(0,0,0,.35)"/>
@@ -164,7 +171,7 @@ const zNeuR=document.getElementById('zoneNeutralRect'),zNeuT1=document.getElemen
 const zDefR=document.getElementById('zoneDefenseRect'),zDefT=document.getElementById('zoneDefenseText');
 const marginLayer=document.getElementById('marginLayer'),oppAttLayer=document.getElementById('opponentAttackLayer');
 const topHidden=document.getElementById('topHiddenZoneGroup'),tz8=document.getElementById('tz_8'),tn8=document.getElementById('tn_8');
-const shotTap=document.getElementById('shotTapArea'),trajLayer=document.getElementById('trajectoriesLayer');
+const shotTap=document.getElementById('shotTapArea'),trajLayer=document.getElementById('trajectoriesLayer'),startHint=document.getElementById('startHintLayer');
 const ballGrp=document.getElementById('activeBallGroup'),ballCir=document.getElementById('ballCircle'),ballErr=document.getElementById('ballErrorCross');
 const redPl=document.getElementById('redPlayer'),whitePl=document.getElementById('whitePlayer');
 const redNorm=document.getElementById('redNormalPose'),redSrv=document.getElementById('redServePose'),redTrig=document.getElementById('redServeTrigger'),redDot=document.getElementById('redServeDot');
@@ -177,18 +184,18 @@ const topZones=Array.of(
 {id:1,el:document.getElementById('tz_1'),n:document.getElementById('tn_1'),t:'rect',x:129,y:425,w:127.25,h:45,cx:192.6,cy:447.5,s:'green'},
 {id:2,el:document.getElementById('tz_2'),n:document.getElementById('tn_2'),t:'rect',x:303.75,y:425,w:128.25,h:45,cx:367.9,cy:447.5,s:'green'},
 {id:3,el:document.getElementById('tz_3'),n:document.getElementById('tn_3'),t:'poly',pts:Array.of(pt(129,296),pt(226,296),pt(129,405)),cx:161,cy:332,s:'green'},
-{id:4,el:document.getElementById('tz_4'),n:document.getElementById('tn_4'),t:'poly',pts:Array.of(pt(426,296),pt(331,296),pt(426,405)),cx:394,cy:332,s:'green'},
+{id:4,el:document.getElementById('tz_4'),n:document.getElementById('tn_4'),t:'poly',pts:Array.of(pt(426,296),pt(331,296),pt(426,405)),cx:394,cy:332,s:'red'},
 {id:5,el:document.getElementById('tz_5'),n:document.getElementById('tn_5'),t:'rect',x:129,y:128,w:34,h:143,cx:146,cy:200,s:'green'},
-{id:6,el:document.getElementById('tz_6'),n:document.getElementById('tn_6'),t:'rect',x:392,y:128,w:35,h:151,cx:409.5,cy:203.5,s:'green'},
-{id:7,el:document.getElementById('tz_7'),n:document.getElementById('tn_7'),t:'rect',x:176,y:128,w:201,h:44,cx:276.5,cy:150,s:'green'}
+{id:6,el:document.getElementById('tz_6'),n:document.getElementById('tn_6'),t:'rect',x:392,y:128,w:35,h:151,cx:409.5,cy:203.5,s:'red'},
+{id:7,el:document.getElementById('tz_7'),n:document.getElementById('tn_7'),t:'rect',x:176,y:128,w:201,h:44,cx:276.5,cy:150,s:'red'}
 );
-
-let showZ=false,showM=false,showOA=false,choiceMode=false,showFills=true,cyc=-1,srvOn=false,srvPh=0;
-let ball={on:false,x:280,y:300,af:null};
-const red={el:redPl,x:276.5,y:150,minX:28,maxX:532,minY:58,maxY:466};
-const white={el:whitePl,x:280,y:845,minX:28,maxX:532,minY:W_MIN_Y,maxY:948};
+let showZ=false,showM=false,showOA=false,choiceMode=false,showFills=true,cyc=2,srvOn=false,srvPh=0;
+let ball={on:true,x:152,y:315,af:null};
+const red={el:redPl,x:342,y:205,minX:28,maxX:532,minY:58,maxY:466};
+const white={el:whitePl,x:372,y:825,minX:28,maxX:532,minY:W_MIN_Y,maxY:948};
 const players=Array.of(red,white);
 
+const hideHint=()=>{if(startHint&&startHint.style.display!=='none')startHint.style.display='none'};
 const redRacket=()=>srvOn?{x:red.x+14,y:red.y-67}:{x:red.x+41,y:red.y-41};
 const whiteRacket=()=>srvOn?{x:white.x-22,y:white.y-26}:{x:white.x-41,y:white.y-41};
 const srvBox=()=>red.x<CX?{bx:280,by:490,bw:164,bh:205,ox:362,oy:592,tx:362,ty:615,rx:342}:{bx:116,by:490,bw:164,bh:205,ox:198,oy:592,tx:198,ty:615,rx:218};
@@ -209,11 +216,12 @@ srvPath.setAttribute('d',`M${rp.x.toFixed(1)} ${rp.y.toFixed(1)}Q${cx.toFixed(1)
 srvDot.setAttribute('cx',st.tx);srvDot.setAttribute('cy',st.ty);srvDot.style.display=srvPh>=1?'block':'none';
 }
 function toggleSrv(){
+hideHint();
 srvOn=!srvOn;srvPh=0;cyc=-1;hideBall();
 if(srvOn){
 red.x=220;red.y=86;
 const st=srvBox();white.x=st.rx;white.y=895;
-}else{red.x=276.5;red.y=150;white.x=280;white.y=845}
+}else{red.x=342;red.y=205;white.x=372;white.y=825}
 syncPl();updWZ();updSrvUI();updTopZ();
 }
 function updWZ(){
@@ -229,6 +237,7 @@ ball.on=false;ballGrp.style.display='none';ballErr.style.display='none';
 while(trajLayer.firstChild)trajLayer.removeChild(trajLayer.firstChild);
 }
 function toggleChoice(){
+hideHint();
 choiceMode=!choiceMode;btnChoice.classList.toggle('active',choiceMode);btnChoice.setAttribute('aria-pressed',String(choiceMode));
 if(choiceMode){
 btnStart.classList.remove('active');btnStart.setAttribute('aria-pressed','false');cyc=-1;showFills=false;shotTap.style.pointerEvents='auto';
@@ -250,9 +259,9 @@ redTrig.addEventListener('touchstart',onSrvTap,{passive:false});
 redTrig.addEventListener('pointerdown',onSrvTap);
 redTrig.addEventListener('click',onSrvTap);
 
-document.getElementById('bottomLeftAlleyTrigger').addEventListener('click',()=>{showZ=!showZ;zonesLayer.style.display=showZ?'block':'none';if(showZ)updWZ()});
-document.getElementById('topLeftAlleyTrigger').addEventListener('click',()=>{showM=!showM;marginLayer.style.display=showM?'block':'none'});
-document.getElementById('bottomRightAlleyTrigger').addEventListener('click',()=>{showOA=!showOA;oppAttLayer.style.display=showOA?'block':'none'});
+document.getElementById('bottomLeftAlleyTrigger').addEventListener('click',()=>{hideHint();showZ=!showZ;zonesLayer.style.display=showZ?'block':'none';if(showZ)updWZ()});
+document.getElementById('topLeftAlleyTrigger').addEventListener('click',()=>{hideHint();showM=!showM;marginLayer.style.display=showM?'block':'none'});
+document.getElementById('bottomRightAlleyTrigger').addEventListener('click',()=>{hideHint();showOA=!showOA;oppAttLayer.style.display=showOA?'block':'none'});
 btnChoice.addEventListener('click',toggleChoice);
 const cirRect=(cx,cy,r,x,y,w,h)=>{const dx=cx-Math.max(x,Math.min(cx,x+w)),dy=cy-Math.max(y,Math.min(cy,y+h));return dx*dx+dy*dy<=r*r};
 const distSeg=(px,py,x1,y1,x2,y2)=>{const l2=(x2-x1)*(x2-x1)+(y2-y1)*(y2-y1);if(!l2)return Math.hypot(px-x1,py-y1);const t=Math.max(0,Math.min(1,((px-x1)*(x2-x1)+(py-y1)*(y2-y1))/l2));return Math.hypot(px-(x1+t*(x2-x1)),py-(y1+t*(y2-y1)))};
@@ -263,10 +272,6 @@ if(z.t==='rect')return px>=z.x-tol&&px<=z.x+z.w+tol&&py>=z.y-tol&&py<=z.y+z.h+to
 if(inPoly(px,py,z.pts))return true;
 for(let i=0;i<z.pts.length;i++){const a=z.pts.at(i),b=z.pts.at((i+1)%z.pts.length);if(distSeg(px,py,a.x,a.y,b.x,b.y)<=tol)return true}
 return false;
-}
-function inAnyZ(px,py){
-if(topHidden.style.display==='block'){const x=parseFloat(tz8.getAttribute('x'));if(px>=x-4&&px<=x+148&&py>=144&&py<=215)return true}
-return topZones.some(z=>inZone(px,py,z,4));
 }
 function inGreenZ(px,py){
 if(topHidden.style.display==='block'){const x=parseFloat(tz8.getAttribute('x'));if(px>=x-4&&px<=x+148&&py>=144&&py<=215)return true}
@@ -319,8 +324,8 @@ const dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy)||1,bend=Math.max(24,d*m.b)*(dx>=0?-1
 const cx=(sx+tx)/2+bend,cy=(sy+ty)/2,lx=.25*sx+.5*cx+.25*tx,ly=.25*sy+.5*cy+.25*ty;
 const p=document.createElementNS(NS,'path');
 p.setAttribute('d',`M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
-p.setAttribute('fill','none');p.setAttribute('stroke',ok?'#22c55e':'#f87171');p.setAttribute('stroke-width','3.5');
-p.setAttribute('stroke-dasharray','8 5');p.setAttribute('stroke-linecap','round');p.setAttribute('marker-end',ok?'url(#arrowGreen)':'url(#arrowRed)');
+p.setAttribute('fill','none');p.setAttribute('stroke',ok?'#fde047':'#f87171');p.setAttribute('stroke-width','3.5');
+p.setAttribute('stroke-dasharray','8 5');p.setAttribute('stroke-linecap','round');p.setAttribute('marker-end',ok?'url(#arrowYellow)':'url(#arrowRed)');
 trajLayer.appendChild(p);
 const t=document.createElementNS(NS,'text');
 t.setAttribute('x',lx.toFixed(1));t.setAttribute('y',ly.toFixed(1));t.setAttribute('class','arc-label');
@@ -330,15 +335,14 @@ return{cx,cy};
 }
 const evalShot=(tx,ty)=>inGreenZ(tx,ty)?true:(!isOut(tx,ty)&&false);
 function updBallVis(tx,ty,ok){
-const inZ=inAnyZ(tx,ty);
-ballCir.setAttribute('fill',inZ?'#00ff44':'#fde047');ballCir.setAttribute('stroke',inZ?'#065f46':'#111827');
+ballCir.setAttribute('fill','#ffea00');ballCir.setAttribute('stroke','#111827');
 ballErr.style.display=ok?'none':'block';
 }
 function fly(sx,sy,tx,ty,ok,m,isSrv){
 hideBall();
 const g=drawArc(sx,sy,tx,ty,ok,m);
 ball.on=true;ball.x=tx;ball.y=ty;ballGrp.style.display='block';ballErr.style.display='none';
-ballCir.setAttribute('fill','#fde047');ballCir.setAttribute('stroke','#111827');
+ballCir.setAttribute('fill','#ffea00');ballCir.setAttribute('stroke','#111827');
 const t0=performance.now();
 function step(now){
 const t=Math.min(1,(now-t0)/468),u=1-t,uu=u*u,ut2=2*u*t,tt=t*t;
@@ -355,6 +359,7 @@ white.x=st.tx+(st.tx>=CX?22:-22);white.y=665;syncPl();updWZ();updSrvUI();updTopZ
 fly(rp.x,rp.y,st.tx,st.ty,true,{lbl:'1.0 m',b:.11,lob:false},true);
 }
 function launchShot(tx,ty,forcedOk){
+hideHint();
 if(srvOn){srvPh=2;updSrvUI()}
 const wp=whiteRacket(),ok=typeof forcedOk==='boolean'?forcedOk:evalShot(tx,ty);
 fly(wp.x,wp.y,tx,ty,ok,arcMeta(ty),false);
@@ -369,6 +374,7 @@ updBallVis(ball.x,ball.y,ok);
 }
 
 btnStart.addEventListener('click',()=>{
+hideHint();
 if(choiceMode){choiceMode=false;btnChoice.classList.remove('active');btnChoice.setAttribute('aria-pressed','false');showFills=true;shotTap.style.pointerEvents='none';renderTopZ()}
 btnStart.classList.add('active');btnStart.setAttribute('aria-pressed','true');
 if(srvOn&&srvPh===0){launchSrv();return}
@@ -405,6 +411,7 @@ ballGrp.addEventListener('pointerdown',startB);ballGrp.addEventListener('touchst
 players.forEach(p=>{
 const startP=e=>{
 if(e.target&&e.target.closest&&e.target.closest('#redServeTrigger'))return;
+hideHint();
 e.preventDefault();e.stopPropagation();
 if(actP===p)return;
 actP=p;dragB=false;const xy=getXY(e),pt=toSvg(xy.x,xy.y);off.x=pt.x-p.x;off.y=pt.y-p.y;
@@ -435,10 +442,11 @@ window.addEventListener('pointermove',onMove,{passive:false});window.addEventLis
 window.addEventListener('pointerup',onEnd);window.addEventListener('pointercancel',onEnd);
 window.addEventListener('touchend',onEnd);window.addEventListener('touchcancel',onEnd);
 
-shotTap.style.pointerEvents='none';updSrvUI();updTopZ();
+shotTap.style.pointerEvents='none';
+syncPl();updSrvUI();renderTopZ();
+const initWp=whiteRacket();
+drawArc(initWp.x,initWp.y,152,315,true,{lbl:'2.5 m',b:.22,lob:false});
 })();
 </script>
 </body>
 </html>
-
-
