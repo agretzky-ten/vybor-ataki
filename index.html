@@ -10,17 +10,21 @@ html,body{margin:0;padding:0;width:100%;height:100dvh;background:#0f172a;color:#
 .app{width:100%;max-width:720px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));gap:6px}
 .stage{flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);touch-action:none;background:#1e5631}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;flex-shrink:0;z-index:10;padding-top:2px}
-.btn{border:2px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;opacity:.78;transition:.15s;touch-action:manipulation}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex-shrink:0;z-index:10;padding-top:2px}
+.btn{border:2px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;opacity:.82;transition:.15s;touch-action:manipulation;white-space:nowrap}
 .btn:active{transform:scale(.95)}
 .btn.active{opacity:1;border-color:#fff;transform:translateY(-1px)}
 .btn-choice{background:#3b1d6e;color:#e9d5ff;border-color:rgba(192,132,252,.45)}
 .btn-choice.active{background:#7e22ce;color:#fff;box-shadow:0 0 16px rgba(168,85,247,.85)}
+.btn-arc{background:#854d0e;color:#fef08a;border-color:rgba(250,204,21,.45)}
+.btn-arc.active{background:#ca8a04;color:#fff;box-shadow:0 0 16px rgba(250,204,21,.85)}
 .btn-start{background:#0369a1;color:#e0f2fe;border-color:rgba(56,189,248,.45)}
 .btn-start.active{background:#0284c7;color:#fff;box-shadow:0 0 16px rgba(56,189,248,.85)}
 .player-group{cursor:grab;touch-action:none}
 .player-group:active{cursor:grabbing}
 .zone-label{font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(15,23,42,.65);stroke-width:3.5px;stroke-linejoin:round}
+.opp-att-alert{fill:#ff2a2a;stroke:#0f172a;stroke-width:3.5px;letter-spacing:.5px;animation:blinkAlert .85s ease-in-out infinite}
+@keyframes blinkAlert{0%,100%{opacity:1}50%{opacity:.22}}
 .top-zone-shape{stroke:rgba(15,23,42,.52);stroke-width:1.7;transition:fill .16s,stroke .16s}
 .top-zone-num{font-size:20px;font-weight:900;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(15,23,42,.7);stroke-width:3px;stroke-linejoin:round}
 .arc-label{font-weight:900;fill:#fde047;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(15,23,42,.92);stroke-linejoin:round}
@@ -55,14 +59,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <line x1="280" y1="285" x2="280" y2="695"/>
 <line x1="280" y1="110" x2="280" y2="124"/><line x1="280" y1="856" x2="280" y2="870"/>
 </g>
-<g id="serveBoxGroup" style="display:none" pointer-events="none">
-<rect id="serveBoxRect" x="280" y="490" width="164" height="205" fill="rgba(34,197,94,.24)" stroke="#22c55e" stroke-width="2.8" stroke-dasharray="8 5"/>
-<ellipse id="serveSafeOval" cx="362" cy="592" rx="52" ry="66" fill="rgba(250,204,21,.22)" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
-<text id="serveBoxLabel" x="362" y="592" font-size="15" class="zone-label" opacity=".9">ПОДАЧА</text>
-<path id="servePath" d="" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round"/>
-<circle id="serveLandDot" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" style="display:none"/>
-</g>
-<g pointer-events="none">
+<g id="topZonesLayer" pointer-events="none">
 <rect id="tz_1" class="top-zone-shape" x="129" y="425" width="127.25" height="45" fill="#16a34a"/><text id="tn_1" x="192.6" y="447.5" class="top-zone-num">1</text>
 <rect id="tz_2" class="top-zone-shape" x="303.75" y="425" width="128.25" height="45" fill="#16a34a"/><text id="tn_2" x="367.9" y="447.5" class="top-zone-num">2</text>
 <polygon id="tz_3" class="top-zone-shape" points="129,296 226,296 129,405" fill="#16a34a"/><text id="tn_3" x="158" y="330" class="top-zone-num">3</text>
@@ -78,7 +75,14 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 </g>
 <g id="opponentAttackLayer" style="display:none" pointer-events="none">
 <rect x="116" y="285" width="328" height="205" fill="rgba(248,113,113,.48)" stroke="rgba(15,23,42,.52)" stroke-width="1.7"/>
-<text x="280" y="395" font-size="23" class="zone-label">Атака соперника</text>
+<text id="opponentAttackText" x="280" y="395" font-size="25" class="zone-label">Атака соперника!</text>
+</g>
+<g id="serveBoxGroup" style="display:none" pointer-events="none">
+<rect id="serveBoxRect" x="280" y="490" width="164" height="205" fill="rgba(34,197,94,.24)" stroke="#22c55e" stroke-width="2.8" stroke-dasharray="8 5"/>
+<ellipse id="serveSafeOval" cx="362" cy="592" rx="52" ry="66" fill="rgba(250,204,21,.22)" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+<text id="serveBoxLabel" x="362" y="592" font-size="15" class="zone-label" opacity=".9">ПОДАЧА</text>
+<path id="servePath" d="" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle id="serveLandDot" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" style="display:none"/>
 </g>
 <g pointer-events="none">
 <line x1="42" y1="490" x2="518" y2="490" stroke="#0f172a" stroke-width="8"/>
@@ -129,7 +133,7 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 <ellipse cx="14" cy="-67" rx="7.5" ry="11" fill="rgba(255,255,255,.24)" stroke="#ef4444" stroke-width="2.5"/>
 <circle cy="-31" r="7.5" fill="#f1c27d"/><path d="M-7 -33C-7 -39,7 -39,7 -33Z" fill="#dc2626"/><path d="M4 -33L13 -32" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
 </g>
-<g id="redServeTrigger" style="cursor:pointer" transform="translate(-26,-6)">
+<g id="redServeTrigger" style="cursor:pointer" transform="translate(41,-41)">
 <circle id="redServeDot" r="8" fill="#ff1744" stroke="#fff" stroke-width="2.2"/><circle r="22" fill="transparent"/>
 </g>
 </g>
@@ -160,18 +164,19 @@ svg{width:100%;height:100%;max-height:100%;border-radius:14px;box-shadow:0 10px 
 </div>
 <div class="controls">
 <button type="button" id="btnYourChoice" class="btn btn-choice" aria-pressed="false">Твой выбор</button>
+<button type="button" id="btnArc" class="btn btn-arc" aria-pressed="false">Дуга</button>
 <button type="button" id="btnStart" class="btn btn-start" aria-pressed="false">Пуск</button>
 </div>
 </div>
 <script>
 (function(){
 const svg=document.getElementById('courtSvg'),NS=svg.namespaceURI;
-const btnChoice=document.getElementById('btnYourChoice'),btnStart=document.getElementById('btnStart');
+const btnChoice=document.getElementById('btnYourChoice'),btnArc=document.getElementById('btnArc'),btnStart=document.getElementById('btnStart');
 const zonesLayer=document.getElementById('zonesLayer'),zAttR=document.getElementById('zoneAttackRect'),zAttT=document.getElementById('zoneAttackText');
 const zNeuR=document.getElementById('zoneNeutralRect'),zNeuT1=document.getElementById('zoneNeutralText1'),zNeuT2=document.getElementById('zoneNeutralText2');
 const zDefR=document.getElementById('zoneDefenseRect'),zDefT=document.getElementById('zoneDefenseText');
-const marginLayer=document.getElementById('marginLayer'),oppAttLayer=document.getElementById('opponentAttackLayer');
-const topHidden=document.getElementById('topHiddenZoneGroup'),tz8=document.getElementById('tz_8'),tn8=document.getElementById('tn_8');
+const marginLayer=document.getElementById('marginLayer'),oppAttLayer=document.getElementById('opponentAttackLayer'),oppAttText=document.getElementById('opponentAttackText');
+const topZonesLayer=document.getElementById('topZonesLayer'),topHidden=document.getElementById('topHiddenZoneGroup'),tz8=document.getElementById('tz_8'),tn8=document.getElementById('tn_8');
 const shotTap=document.getElementById('shotTapArea'),trajLayer=document.getElementById('trajectoriesLayer'),startHint=document.getElementById('startHintLayer');
 const ballGrp=document.getElementById('activeBallGroup'),ballCir=document.getElementById('ballCircle'),ballErr=document.getElementById('ballErrorCross');
 const redPl=document.getElementById('redPlayer'),whitePl=document.getElementById('whitePlayer');
@@ -190,16 +195,33 @@ const topZones=Array.of(
 {id:7,el:document.getElementById('tz_7'),n:document.getElementById('tn_7'),t:'rect',x:176,y:128,w:201,h:44,cx:276.5,cy:150,s:'red'}
 );
 
-let showZ=false,showM=false,showOA=false,choiceMode=false,showFills=true,cyc=2,srvOn=false,srvPh=0;
-let ball={on:true,x:152,y:315,af:null};
+let showZ=false,showM=false,showOA=false,oppAttAlert=false,choiceMode=false,showFills=true,cyc=2,srvOn=false,srvPh=0,arcIdx=0;
+let ball={on:true,x:152,y:315,af:null,ok:true};
+const arcPresets=Array.of(
+null,
+{lbl:'> 1,0 m',b:.11,lob:false,tag:'Дуга > 1,0'},
+{lbl:'> 2,0 m',b:.22,lob:false,tag:'Дуга > 2,0'},
+{lbl:'> 3,0 m',b:.36,lob:true,tag:'Дуга > 3,0'}
+);
 const red={el:redPl,x:342,y:205,minX:28,maxX:532,minY:58,maxY:466};
 const white={el:whitePl,x:372,y:825,minX:28,maxX:532,minY:W_MIN_Y,maxY:948};
 const players=Array.of(red,white);
 
 const hideHint=()=>{if(startHint&&startHint.style.display!=='none')startHint.style.display='none'};
+const resetStartBtn=()=>{btnStart.classList.remove('active');btnStart.setAttribute('aria-pressed','false')};
 const redRacket=()=>srvOn?{x:red.x+14,y:red.y-67}:{x:red.x+41,y:red.y-41};
 const whiteRacket=()=>srvOn?{x:white.x-22,y:white.y-26}:{x:white.x-41,y:white.y-41};
 const srvBox=()=>red.x<CX?{bx:280,by:490,bw:164,bh:205,ox:362,oy:592,tx:362,ty:615,rx:342}:{bx:116,by:490,bw:164,bh:205,ox:198,oy:592,tx:198,ty:615,rx:218};
+
+function syncOppAtt(){
+const vis=showOA||oppAttAlert;
+oppAttLayer.style.display=vis?'block':'none';
+oppAttText.classList.toggle('opp-att-alert',oppAttAlert);
+}
+function checkOppAttHit(tx,ty){
+oppAttAlert=choiceMode&&tx>=116&&tx<=444&&ty>=285&&ty<=490;
+syncOppAtt();
+}
 function syncPl(){
 red.el.setAttribute('transform',`translate(${red.x.toFixed(1)},${red.y.toFixed(1)})`);
 white.el.setAttribute('transform',`translate(${white.x.toFixed(1)},${white.y.toFixed(1)})`);
@@ -207,17 +229,19 @@ white.el.setAttribute('transform',`translate(${white.x.toFixed(1)},${white.y.toF
 function updSrvUI(){
 redNorm.style.display=srvOn?'none':'block';redSrv.style.display=srvOn?'block':'none';
 whiteNorm.style.display=srvOn?'none':'block';whiteRec.style.display=srvOn?'block':'none';
+redTrig.setAttribute('transform',srvOn?'translate(14,-67)':'translate(41,-41)');
 redDot.setAttribute('fill',srvOn?'#ffea00':'#ff1744');redDot.setAttribute('r',srvOn?'9.5':'8');
-if(!srvOn){srvGrp.style.display='none';srvDot.style.display='none';return}
+topZonesLayer.style.display=(srvOn&&srvPh===0)?'none':'block';
+if(!srvOn||srvPh>=1){srvGrp.style.display='none';srvDot.style.display='none';return}
 const st=srvBox(),rp=redRacket(),cx=(rp.x+st.tx)/2+(st.tx-rp.x>=0?-26:26),cy=(rp.y+st.ty)/2;
 srvGrp.style.display='block';
 srvRect.setAttribute('x',st.bx);srvRect.setAttribute('y',st.by);srvRect.setAttribute('width',st.bw);srvRect.setAttribute('height',st.bh);
 srvOval.setAttribute('cx',st.ox);srvOval.setAttribute('cy',st.oy);srvLbl.setAttribute('x',st.ox);srvLbl.setAttribute('y',st.oy);
 srvPath.setAttribute('d',`M${rp.x.toFixed(1)} ${rp.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${st.tx} ${st.ty}`);
-srvDot.setAttribute('cx',st.tx);srvDot.setAttribute('cy',st.ty);srvDot.style.display=srvPh>=1?'block':'none';
+srvDot.setAttribute('cx',st.tx);srvDot.setAttribute('cy',st.ty);srvDot.style.display='none';
 }
 function toggleSrv(){
-hideHint();
+hideHint();resetStartBtn();
 srvOn=!srvOn;srvPh=0;cyc=-1;hideBall();
 if(srvOn){
 red.x=220;red.y=86;
@@ -236,16 +260,30 @@ function hideBall(){
 if(ball.af){cancelAnimationFrame(ball.af);ball.af=null}
 ball.on=false;ballGrp.style.display='none';ballErr.style.display='none';
 while(trajLayer.firstChild)trajLayer.removeChild(trajLayer.firstChild);
+if(oppAttAlert){oppAttAlert=false;syncOppAtt()}
 }
 function toggleChoice(){
 hideHint();
 choiceMode=!choiceMode;btnChoice.classList.toggle('active',choiceMode);btnChoice.setAttribute('aria-pressed',String(choiceMode));
 if(choiceMode){
-btnStart.classList.remove('active');btnStart.setAttribute('aria-pressed','false');cyc=-1;showFills=false;shotTap.style.pointerEvents='auto';
+resetStartBtn();cyc=-1;showFills=false;shotTap.style.pointerEvents='auto';
 if(srvOn&&srvPh===0){const st=srvBox();srvPh=1;white.x=st.tx+(st.tx>=CX?22:-22);white.y=665;syncPl();updSrvUI();updTopZ()}
 hideBall();
 }else{showFills=true;shotTap.style.pointerEvents='none';hideBall()}
 renderTopZ();
+}
+function toggleArc(){
+hideHint();
+arcIdx=(arcIdx+1)%arcPresets.length;
+const cur=arcPresets.at(arcIdx);
+btnArc.textContent=cur?cur.tag:'Дуга';
+btnArc.classList.toggle('active',arcIdx>0);
+btnArc.setAttribute('aria-pressed',String(arcIdx>0));
+if(ball.on){
+while(trajLayer.firstChild)trajLayer.removeChild(trajLayer.firstChild);
+const wp=whiteRacket();
+drawArc(wp.x,wp.y,ball.x,ball.y,ball.ok,arcMeta(ball.y));
+}
 }
 let srvTapLock=false;
 const onSrvTap=e=>{
@@ -262,8 +300,10 @@ redTrig.addEventListener('click',onSrvTap);
 
 document.getElementById('bottomLeftAlleyTrigger').addEventListener('click',()=>{hideHint();showZ=!showZ;zonesLayer.style.display=showZ?'block':'none';if(showZ)updWZ()});
 document.getElementById('topLeftAlleyTrigger').addEventListener('click',()=>{hideHint();showM=!showM;marginLayer.style.display=showM?'block':'none'});
-document.getElementById('bottomRightAlleyTrigger').addEventListener('click',()=>{hideHint();showOA=!showOA;oppAttLayer.style.display=showOA?'block':'none'});
+document.getElementById('bottomRightAlleyTrigger').addEventListener('click',()=>{hideHint();showOA=!showOA;syncOppAtt()});
 btnChoice.addEventListener('click',toggleChoice);
+btnArc.addEventListener('click',toggleArc);
+
 const cirRect=(cx,cy,r,x,y,w,h)=>{const dx=cx-Math.max(x,Math.min(cx,x+w)),dy=cy-Math.max(y,Math.min(cy,y+h));return dx*dx+dy*dy<=r*r};
 const distSeg=(px,py,x1,y1,x2,y2)=>{const l2=(x2-x1)*(x2-x1)+(y2-y1)*(y2-y1);if(!l2)return Math.hypot(px-x1,py-y1);const t=Math.max(0,Math.min(1,((px-x1)*(x2-x1)+(py-y1)*(y2-y1))/l2));return Math.hypot(px-(x1+t*(x2-x1)),py-(y1+t*(y2-y1)))};
 function inPoly(px,py,pts){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts.at(i),b=pts.at(j);if(((a.y>py)!==(b.y>py))&&(px<(b.x-a.x)*(py-a.y)/((b.y-a.y)||1e-9)+a.x))ins=!ins}return ins}
@@ -291,6 +331,7 @@ z.n.setAttribute('opacity',showFills?'1':'.32');
 });
 }
 function updTopZ(){
+topZonesLayer.style.display=(srvOn&&srvPh===0)?'none':'block';
 if(srvOn){
 topHidden.style.display='none';
 const g=red.x>=CX?Array.of(1,2,3,4,5):Array.of(1,2,3,4,6);
@@ -307,7 +348,7 @@ topZones.forEach(z=>z.s='red');renderTopZ();return;
 topHidden.style.display='none';
 if(half){
 let g=Array.of(7);
-if(att&&red.x>295)g=Array.of(1,3,5,7);else if(att&&red.x<265)g=Array.of(2,4,6,7);else if(wC)g=Array.of(5,6,7);
+if(att&&red.x>295)g=Array.of(3,5,7);else if(att&&red.x<265)g=Array.of(4,6,7);else if(wC)g=Array.of(5,6,7);
 topZones.forEach(z=>z.s=g.includes(z.id)?'green':'red');renderTopZ();return;
 }
 if(net){topZones.forEach(z=>z.s=(z.id===1||z.id===2)?'green':'red');renderTopZ();return}
@@ -316,9 +357,10 @@ topZones.forEach(z=>{const hit=z.t==='rect'?cirRect(red.x,red.y,ACT_R,z.x,z.y,z.
 renderTopZ();
 }
 function arcMeta(ty){
-if(white.y>DEF_Y||(red.y>TOP_SRV_Y&&ty<=215))return{lbl:'> 3.0 m',b:.36,lob:true};
-if(white.y>W_ATT_Y)return{lbl:'2.5 m',b:.22,lob:false};
-return{lbl:'1.0 m',b:.11,lob:false};
+if(arcIdx>0)return arcPresets.at(arcIdx);
+if(white.y>DEF_Y||(red.y>TOP_SRV_Y&&ty<=215))return{lbl:'> 3,0 m',b:.36,lob:true};
+if(white.y>W_ATT_Y)return{lbl:'> 2,0 m',b:.22,lob:false};
+return{lbl:'> 1,0 m',b:.11,lob:false};
 }
 function drawArc(sx,sy,tx,ty,ok,m){
 const dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy)||1,bend=Math.max(24,d*m.b)*(dx>=0?-1:1);
@@ -335,14 +377,14 @@ trajLayer.appendChild(t);
 return{cx,cy};
 }
 const evalShot=(tx,ty)=>inGreenZ(tx,ty)?true:(!isOut(tx,ty)&&false);
-function updBallVis(tx,ty,ok){
-ballCir.setAttribute('fill','#ffea00');ballCir.setAttribute('stroke','#111827');
+function updBallVis(ok){
+ballCir.setAttribute('fill',ok?'#ffea00':'#fca5a5');ballCir.setAttribute('stroke','#111827');
 ballErr.style.display=ok?'none':'block';
 }
 function fly(sx,sy,tx,ty,ok,m,isSrv){
 hideBall();
 const g=drawArc(sx,sy,tx,ty,ok,m);
-ball.on=true;ball.x=tx;ball.y=ty;ballGrp.style.display='block';ballErr.style.display='none';
+ball.on=true;ball.x=tx;ball.y=ty;ball.ok=ok;ballGrp.style.display='block';ballErr.style.display='none';
 ballCir.setAttribute('fill','#ffea00');ballCir.setAttribute('stroke','#111827');
 const t0=performance.now();
 function step(now){
@@ -350,14 +392,14 @@ const t=Math.min(1,(now-t0)/468),u=1-t,uu=u*u,ut2=2*u*t,tt=t*t;
 const bx=uu*sx+ut2*g.cx+tt*tx,by=uu*sy+ut2*g.cy+tt*ty;
 ballGrp.setAttribute('transform',`translate(${bx.toFixed(1)},${by.toFixed(1)})`);
 if(t<1)ball.af=requestAnimationFrame(step);
-else{ball.af=null;ballGrp.setAttribute('transform',`translate(${tx.toFixed(1)},${ty.toFixed(1)})`);if(!isSrv)updBallVis(tx,ty,ok)}
+else{ball.af=null;ballGrp.setAttribute('transform',`translate(${tx.toFixed(1)},${ty.toFixed(1)})`);if(!isSrv){updBallVis(ok);checkOppAttHit(tx,ty)}}
 }
 ball.af=requestAnimationFrame(step);
 }
 function launchSrv(){
 const st=srvBox(),rp=redRacket();srvPh=1;
 white.x=st.tx+(st.tx>=CX?22:-22);white.y=665;syncPl();updWZ();updSrvUI();updTopZ();
-fly(rp.x,rp.y,st.tx,st.ty,true,{lbl:'1.0 m',b:.11,lob:false},true);
+fly(rp.x,rp.y,st.tx,st.ty,true,{lbl:'> 1,0 m',b:.11,lob:false},true);
 }
 function launchShot(tx,ty,forcedOk){
 hideHint();
@@ -369,9 +411,11 @@ function dragBallRefresh(){
 if(!ball.on)return;
 while(trajLayer.firstChild)trajLayer.removeChild(trajLayer.firstChild);
 const wp=whiteRacket(),ok=evalShot(ball.x,ball.y);
+ball.ok=ok;
 drawArc(wp.x,wp.y,ball.x,ball.y,ok,arcMeta(ball.y));
 ballGrp.setAttribute('transform',`translate(${ball.x.toFixed(1)},${ball.y.toFixed(1)})`);
-updBallVis(ball.x,ball.y,ok);
+updBallVis(ok);
+checkOppAttHit(ball.x,ball.y);
 }
 
 btnStart.addEventListener('click',()=>{
@@ -435,7 +479,7 @@ if(ny<820){srvOn=false;srvPh=0}
 else{p.y=895;red.y=86;red.x=nx>=CX?220:340;srvPh=0;const st=srvBox();p.x=st.rx}
 }
 }
-syncPl();cyc=-1;updSrvUI();updWZ();updTopZ();
+syncPl();cyc=-1;resetStartBtn();updSrvUI();updWZ();updTopZ();
 if(!choiceMode)hideBall();else if(ball.on)dragBallRefresh();
 }
 const onEnd=()=>{actP=null;dragB=false};
@@ -446,10 +490,8 @@ window.addEventListener('touchend',onEnd);window.addEventListener('touchcancel',
 shotTap.style.pointerEvents='none';
 syncPl();updSrvUI();renderTopZ();
 const initWp=whiteRacket();
-drawArc(initWp.x,initWp.y,152,315,true,{lbl:'2.5 m',b:.22,lob:false});
+drawArc(initWp.x,initWp.y,152,315,true,{lbl:'> 2,0 m',b:.22,lob:false});
 })();
 </script>
 </body>
 </html>
-
-
